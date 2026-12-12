@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="index,follow">
+<title>表格整理 · 乱表 → 整理后 Excel · 脱敏样例</title>
+<meta name="description" content="3 张乱表 69 行合并去重成 40 品名，运费毛利公式自动回填。单表 500 行以内当天给，¥4.9 起。脱敏样例。">
+<style>
+  :root{
+    --ink:#1d2330; --muted:#5b6473; --line:#d9dee6; --soft:#f4f6fa;
+    --brand:#0f6b5c; --brand-2:#e3f3ef; --warn-bg:#fff6e5; --warn-line:#f0c36d;
+    --before:#b23a48; --before-bg:#fdecee; --after:#1f7a4d; --after-bg:#e8f6ee;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;color:var(--ink);background:#fff;
+    font:16px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Hiragino Sans GB","Noto Sans SC",sans-serif}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+  a{color:var(--brand)}
+  h1,h2,h3{line-height:1.3;margin:0}
+  h1{font-size:28px;letter-spacing:.5px}
+  h2{font-size:21px;margin-bottom:6px}
+  h3{font-size:16px}
+  p{margin:8px 0}
+  .lead{color:var(--muted);font-size:16.5px}
+  .sec{padding:34px 0;border-top:1px solid var(--line)}
+  .sec:first-of-type{border-top:0}
+  .sec-no{display:inline-block;font-size:13px;font-weight:700;color:var(--brand);
+    background:var(--brand-2);border-radius:4px;padding:1px 8px;margin-bottom:8px}
+  .muted{color:var(--muted)} .small{font-size:13.5px}
+  code{font-family:"SFMono-Regular",Consolas,"Liberation Mono",monospace;font-size:13px;
+    background:var(--soft);border:1px solid var(--line);border-radius:4px;padding:1px 5px;word-break:break-all}
+  .banner{background:var(--warn-bg);border-bottom:1px solid var(--warn-line);color:#7a4b00;
+    font-size:13.5px;padding:7px 0;text-align:center}
+  .topnav{border-bottom:1px solid var(--line);padding:8px 0;background:#fff;font-size:14px}
+  .topnav .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px}
+  header.hero{background:linear-gradient(180deg,#f7fdfb,#ecf7f3);border-bottom:1px solid var(--line);padding:34px 0 30px}
+  .hero-badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+  .badge{font-size:13px;border:1px solid var(--line);background:#fff;border-radius:999px;padding:3px 11px;color:var(--muted)}
+  .badge b{color:var(--ink)}
+  .deal{display:flex;flex-wrap:wrap;align-items:center;gap:14px 26px;margin-top:16px;
+    background:#fff;border:1px solid var(--brand);border-radius:10px;padding:14px 18px;box-shadow:0 4px 18px rgba(15,107,92,.08)}
+  .deal .big{font-size:26px;font-weight:800;color:var(--brand)}
+  .deal .big small{font-size:13px;font-weight:600;color:var(--muted)}
+  .deal .arr{color:var(--muted);font-size:14px}
+  .deal .item{font-size:15px} .deal .item b{display:block;font-size:13px;color:var(--brand)}
+
+  /* compare */
+  .compare{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px;align-items:start}
+  .pane{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff}
+  .pane-h{display:flex;align-items:center;gap:10px;padding:10px 14px;font-weight:800}
+  .pane-h .tag{font-size:12px;font-weight:800;border-radius:4px;padding:1px 8px;color:#fff}
+  .pane.before .pane-h{background:var(--before-bg);color:var(--before)}
+  .pane.before .tag{background:var(--before)}
+  .pane.after  .pane-h{background:var(--after-bg);color:var(--after)}
+  .pane.after  .tag{background:var(--after)}
+  .pane-h .meta{margin-left:auto;font-size:12px;font-weight:600;color:var(--muted)}
+  .pane-b{padding:12px 14px 14px}
+  .sheet-cap{font-size:12.5px;font-weight:700;color:var(--muted);margin:10px 0 4px}
+  .sheet-cap:first-child{margin-top:0}
+
+  .tbl-scroll{overflow-x:auto;border:1px solid var(--line);border-radius:8px;background:#fff}
+  table{width:100%;border-collapse:collapse;font-size:12.5px}
+  table.bad{min-width:420px}
+  table.good{min-width:880px}
+  th,td{border:1px solid #d2d8e0;padding:6px 7px;text-align:left;white-space:nowrap}
+  th{background:#eef1f5;font-weight:700;text-align:center;font-size:12px}
+  td.c{text-align:center}
+  table.bad td{color:#7d2b35}
+  table.bad .messy{background:var(--before-bg)}
+  table.good th{background:var(--brand-2);color:#0b4f45}
+  .fx{color:#7a4a00;background:#fff9ec;font-family:"SFMono-Regular",Consolas,monospace;font-size:11px;white-space:nowrap}
+  .badge-m {display:inline-block;font-size:11px;font-weight:700;padding:0 6px;border-radius:4px;margin-left:4px}
+  .bm-x{background:#fdecee;color:var(--before)} .bm-ok{background:var(--after-bg);color:var(--after)}
+
+  ul.issues{list-style:none;margin:10px 0 0;padding:0}
+  ul.issues li{display:flex;gap:8px;font-size:13.5px;padding:3px 0;border-bottom:1px dashed var(--line)}
+  ul.issues li b{color:var(--before);min-width:18px}
+
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:12px}
+  .stat{border:1px solid var(--line);border-radius:8px;padding:10px;text-align:center;background:#fff}
+  .stat b{display:block;font-size:20px;color:var(--brand)}
+  .stat span{font-size:12.5px;color:var(--muted)}
+
+  .pay{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+  .pay div{border:1px solid var(--line);border-radius:8px;padding:14px;background:#fff}
+  .pay h3{color:var(--brand);margin-bottom:4px}
+  ul.clean{padding-left:20px;margin:8px 0} ul.clean li{margin:4px 0}
+  footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--muted);font-size:13px;text-align:center}
+
+  @media (max-width:820px){
+    .compare,.pay{grid-template-columns:1fr}
+    .stats{grid-template-columns:1fr 1fr}
+    h1{font-size:23px}
+  }
+</style>
+</head>
+<body>
+<div class="banner">本页为<strong>脱敏样例</strong>：数据取自公开选品信息，已去除真实供应商与采购链接 · 非客户成品</div>
+<div class="topnav"><div class="wrap"><a href="../">← 全部样例</a><span class="muted small">表格整理 · 单表 ¥4.9 起</span></div></div>
+
+<header class="hero"><div class="wrap">
+  <h1>表格整理 · 乱表 → 能直接用的 Excel</h1>
+  <p class="lead" style="margin-top:8px">几张格式不一的报价单 / 清单交给您，整理成一张：列对齐、同品名去重合并、运费和毛利公式整列算好，改价自动重算。</p>
+  <div class="hero-badges">
+    <span class="badge"><b>样例规模</b> 3 张乱表 → 69 行 → 40 品名</span>
+    <span class="badge"><b>公式</b> 运费 / 毛利 / 毛利率 自动算</span>
+    <span class="badge"><b>自查</b> 附对账 sheet</span>
+  </div>
+  <div class="deal">
+    <div class="item"><b>单表快速整理</b>500 行以内 · <span style="color:var(--brand);font-weight:800">当天给</span></div>
+    <div class="big">¥4.9 <small>起 / 单表</small></div>
+    <div class="arr">· 多表合并 + 公式另议（见样例外说明）</div>
+  </div>
+</div></header>
+
+<main>
+<section class="sec"><div class="wrap">
+  <span class="sec-no">01 前后对比</span>
+  <h2>同一批货，左边是交过来的样子，右边是交回去的样子</h2>
+  <p class="lead">下面是样例的真实输入与输出（截取前几行）。左：3 张表列名不一、有空行、有重复、元/美元混用；右：合成一张主表，按品名去重。</p>
+
+  <div class="compare">
+    <div class="pane before">
+      <div class="pane-h"><span class="tag">Before</span>买家原始表（3 张）<span class="meta">69 行</span></div>
+      <div class="pane-b">
+        <div class="sheet-cap">供应商A报价 · 29 行 · 单价(元)</div>
+        <div class="tbl-scroll"><table class="bad">
+          <thead><tr><th>产品名称</th><th>单价(元)</th><th>重量(g)</th><th>备注</th></tr></thead>
+          <tbody>
+            <tr><td>模块化堆叠衣柜抽屉收纳系统</td><td class="c">27.4</td><td class="c">2100</td><td class="c messy">A家现货</td></tr>
+            <tr><td>床底滑轮收纳箱套装</td><td class="c">5.9</td><td class="c messy">缺失</td><td class="c">A家现货</td></tr>
+            <tr><td>车库墙面槽板挂墙套装</td><td class="c">14.6</td><td class="c">2800</td><td class="c">A家现货</td></tr>
+            <tr><td class="c muted">…</td><td class="c muted">…</td><td class="c muted">…</td><td class="c muted">…</td></tr>
+          </tbody>
+        </table></div>
+
+        <div class="sheet-cap">供应商B清单 · 20 行 · 价格是美元、名字带空格</div>
+        <div class="tbl-scroll"><table class="bad">
+          <thead><tr><th>Item</th><th>Price USD</th><th>Weight</th><th>MOQ</th></tr></thead>
+          <tbody>
+            <tr><td class="messy">␣␣宠物上床/上车折叠坡道␣</td><td class="c">4.24</td><td class="c">2300</td><td class="c">200</td></tr>
+            <tr><td class="messy">␣␣透气宠物背包（外出）␣</td><td class="c">1.3</td><td class="c">1400</td><td class="c">100</td></tr>
+            <tr><td class="messy">␣␣WiFi自动宠物喂食器6L␣</td><td class="c">1.08</td><td class="c">1900</td><td class="c">100</td></tr>
+            <tr><td class="c muted">…</td><td class="c muted">…</td><td class="c muted">…</td><td class="c muted">…</td></tr>
+          </tbody>
+        </table></div>
+
+        <div class="sheet-cap">历史成交 · 20 行 · 品名写法又不一样</div>
+        <div class="tbl-scroll"><table class="bad">
+          <thead><tr><th>品名（历史）</th><th>成交价USD</th><th>类别</th><th>销量</th></tr></thead>
+          <tbody>
+            <tr><td>大尺寸 PU 皮革桌垫</td><td class="c">19.64</td><td class="c messy">空</td><td class="c">28</td></tr>
+            <tr><td>无线降噪办公耳机</td><td class="c">21.69</td><td class="c messy">空</td><td class="c">205</td></tr>
+            <tr><td>便携 15.6 寸 USB-C 显示器</td><td class="c">12.55</td><td class="c messy">空</td><td class="c">108</td></tr>
+          </tbody>
+        </table></div>
+      </div>
+    </div>
+
+    <div class="pane after">
+      <div class="pane-h"><span class="tag">After</span>合并主表（1 张）<span class="meta">40 品名</span></div>
+      <div class="pane-b">
+        <div class="sheet-cap">统一列名 · 去重 · 运费与毛利公式整列回填</div>
+        <div class="tbl-scroll"><table class="good">
+          <thead><tr>
+            <th>品名</th><th>供应商</th><th>采购价CNY</th><th>重量g</th><th>空运费CNY</th><th>总成本CNY</th><th>建议售价USD</th><th>毛利CNY</th><th>毛利率%</th>
+          </tr></thead>
+          <tbody>
+            <tr><td>4K网络摄像头（环形灯）</td><td class="c">B</td><td class="c">11.02</td><td class="c">700</td><td class="c">56</td><td class="c">67.02</td><td class="c">11.89</td><td class="c">18.59</td><td class="c">22%</td></tr>
+            <tr><td>WiFi 自动宠物喂食器 6L</td><td class="c">A</td><td class="c">16.9</td><td class="c">1900</td><td class="c">152</td><td class="c">168.9</td><td class="c">27.88</td><td class="c">31.84</td><td class="c">16%</td></tr>
+            <tr><td>三格洗衣篮分拣桶（带盖）</td><td class="c">A</td><td class="c">19.8</td><td class="c">2300</td><td class="c">184</td><td class="c">203.8</td><td class="c">33.64</td><td class="c">38.41</td><td class="c">16%</td></tr>
+            <tr><td>不锈钢宠物饮水机</td><td class="c">A</td><td class="c">10.4</td><td class="c">1300</td><td class="c">104</td><td class="c">114.4</td><td class="c">18.88</td><td class="c">21.54</td><td class="c">16%</td></tr>
+            <tr><td class="c muted">…</td><td class="c muted">共 40 行</td><td class="c muted">…</td><td class="c muted">…</td><td class="c muted">…</td><td class="c muted">…</td><td class="c muted">…</td><td class="c muted">…</td><td class="c muted">…</td></tr>
+          </tbody>
+        </table></div>
+        <p class="small muted" style="margin:8px 0 0">毛利 = 建议售价USD × 汇率 − 总成本CNY；改价自动重算。另有「参数与口径」「对账说明」两张 sheet。</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="compare" style="margin-top:18px">
+    <div>
+      <h3>乱在哪</h3>
+      <ul class="issues">
+        <li><b>✕</b>三张表列名各不相同（产品名称 / Item / 品名(历史)）</li>
+        <li><b>✕</b>同一商品在 2–3 张表重复出现，还有空行</li>
+        <li><b>✕</b>一个报元、一个报美元，不能直接比价</li>
+        <li><b>✕</b>部分重量缺失、品名首尾带空格、写法不统一</li>
+      </ul>
+    </div>
+    <div>
+      <h3>整理后怎样</h3>
+      <ul class="issues">
+        <li><b style="color:var(--after)">✓</b>统一列名，按品名去空格后精确匹配、合并去重</li>
+        <li><b style="color:var(--after)">✓</b>同品名多供应商并为一行，元/美元自动互算两列并存</li>
+        <li><b style="color:var(--after)">✓</b>空运费 = 重量 ÷ 100 × 8 元，整列回填</li>
+        <li><b style="color:var(--after)">✓</b>毛利 / 毛利率公式留在单元格，改价自动重算</li>
+        <li><b style="color:var(--after)">✓</b>附「对账说明」sheet：69 行 → 40 品名，一笔笔可自查</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><b>69</b><span>输入行合计</span></div>
+    <div class="stat"><b>40</b><span>去重后品名</span></div>
+    <div class="stat"><b>40</b><span>重量补全</span></div>
+    <div class="stat"><b>5</b><span>历史价回填</span></div>
+  </div>
+</div></section>
+
+<section class="sec"><div class="wrap">
+  <span class="sec-no">02 价格 · 时效</span>
+  <h2>单表 500 行以内，当天给，¥4.9 起</h2>
+  <div class="pay">
+    <div>
+      <h3>单表快速整理 · ¥4.9 起</h3>
+      <p>1 张表、500 行以内：列名统一、去空行、去重、基础汇总，<strong>当天交付</strong>。</p>
+    </div>
+    <div>
+      <h3>多表合并 + 公式 · 另议</h3>
+      <p>像本页这样几张表合并、加运费/毛利公式、附对账说明的，按工作量报价；多表合并在另一条商品页。</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="sec"><div class="wrap">
+  <span class="sec-no">03 付款与交付</span>
+  <h2>闲鱼下单，付款后站内发成品</h2>
+  <div class="pay">
+    <div><h3>怎么下单</h3><p>在本页对应的<strong>闲鱼商品页</strong>拍下付款；需求发到站内消息即可。</p></div>
+    <div><h3>怎么收货</h3><p>付款后通过<strong>闲鱼站内消息</strong>把整理好的 Excel 发给你；单表 500 行以内当天给。</p></div>
+  </div>
+  <p class="small muted" style="margin-top:12px">只走闲鱼站内交易与发货；不碰账号密码，需要登录账号才能取数的单子不接。先报价、你确认后开工。</p>
+</div></section>
+
+<section class="sec"><div class="wrap">
+  <span class="sec-no">04 说明与边界</span>
+  <h2>下单前需要知道的</h2>
+  <ul class="clean">
+    <li><b>本页是脱敏样例</b>：数据取自公开选品信息，已去除真实供应商与采购链接，不是任何客户的成品。</li>
+    <li><b>只做整理与计算</b>：格式统一、合并去重、公式回填；不负责核实数据真假，也不额外去别的网站取数。</li>
+    <li><b>数据在你手里</b>：单表档你自己发原始表，我只做整理并按站内回传。</li>
+  </ul>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <p>本页为表格整理效果演示 · 样例数据取自公开选品信息 · 非客户交付物</p>
+  <p class="small">表格整理 · 单表 ¥4.9 起 · 2026 · <a href="../">全部样例</a></p>
+</div></footer>
+</body>
+</html>

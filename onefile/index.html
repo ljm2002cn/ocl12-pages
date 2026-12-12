@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="index,follow">
+<title>Excel+Word 一人一档邮件合并模板 · 脱敏样例</title>
+<meta name="description" content="Excel 总表 + Word 邮件合并一人一档模板演示。本页数据全部虚构，仅作脱敏样例，非客户交付。">
+<style>
+  :root{
+    --ink:#1d2330; --muted:#5b6473; --line:#d9dee6; --soft:#f4f6fa;
+    --brand:#1f4e79; --brand-2:#e8f0f8; --warn-bg:#fff6e5; --warn-line:#f0c36d;
+    --red-bg:#ffc7ce; --green-bg:#c6efce;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;color:var(--ink);background:#fff;
+    font:16px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Hiragino Sans GB","Noto Sans SC",sans-serif}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+  a{color:var(--brand)}
+  h1,h2,h3{line-height:1.3;margin:0}
+  h1{font-size:28px;letter-spacing:.5px}
+  h2{font-size:21px;margin-bottom:6px}
+  h3{font-size:16px}
+  p{margin:8px 0}
+  .lead{color:var(--muted);font-size:16.5px}
+  .sec{padding:34px 0;border-top:1px solid var(--line)}
+  .sec:first-of-type{border-top:0}
+  .sec-no{display:inline-block;font-size:13px;font-weight:700;color:var(--brand);
+    background:var(--brand-2);border-radius:4px;padding:1px 8px;margin-bottom:8px}
+  .muted{color:var(--muted)}
+  .small{font-size:13.5px}
+  code{font-family:"SFMono-Regular",Consolas,"Liberation Mono",monospace;font-size:13px;
+    background:var(--soft);border:1px solid var(--line);border-radius:4px;padding:1px 5px;word-break:break-all}
+
+  /* top banner */
+  .banner{background:var(--warn-bg);border-bottom:1px solid var(--warn-line);color:#7a4b00;
+    font-size:13.5px;padding:7px 0;text-align:center}
+  header.hero{background:linear-gradient(180deg,#fbfcff,#f2f6fc);border-bottom:1px solid var(--line);
+    padding:34px 0 30px}
+  .hero-badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+  .badge{font-size:13px;border:1px solid var(--line);background:#fff;border-radius:999px;padding:3px 11px;color:var(--muted)}
+  .badge b{color:var(--ink)}
+  .sample-flag{display:inline-block;margin-top:16px;background:var(--warn-bg);border:1px dashed var(--warn-line);
+    color:#7a4b00;border-radius:6px;padding:6px 12px;font-size:13.5px;font-weight:600}
+
+  /* price cards */
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+  .card{border:1px solid var(--line);border-radius:10px;padding:18px 18px 16px;background:#fff}
+  .card.feature{border-color:var(--brand);box-shadow:0 4px 18px rgba(31,78,121,.10)}
+  .price{font-size:30px;font-weight:800;color:var(--brand);line-height:1.1;margin:4px 0 2px}
+  .price small{font-size:14px;font-weight:600;color:var(--muted)}
+  .tier-tag{display:inline-block;font-size:12px;font-weight:700;color:#fff;background:var(--brand);
+    border-radius:4px;padding:1px 8px;margin-bottom:6px}
+  .card ul{margin:10px 0 0;padding-left:18px}
+  .card li{margin:3px 0}
+
+  /* flow */
+  .flow{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:16px}
+  .step{border:1px solid var(--line);border-radius:8px;padding:12px;background:var(--soft)}
+  .step b{display:block;color:var(--brand);font-size:13px;margin-bottom:2px}
+  .step span{font-size:14px;color:var(--ink)}
+
+  /* tables */
+  .tbl-scroll{overflow-x:auto;border:1px solid var(--line);border-radius:8px;margin-top:14px;background:#fff}
+  table.xl{border-collapse:collapse;width:100%;min-width:980px;font-size:13.5px}
+  table.xl th{background:var(--brand);color:#fff;font-weight:700;text-align:center;padding:9px 8px;
+    border:1px solid #a6a6a6;white-space:nowrap}
+  table.xl td{border:1px solid #a6a6a6;padding:8px;vertical-align:middle}
+  table.xl td.c{text-align:center}
+  table.xl td.wrap{min-width:150px}
+  table.xl tr:nth-child(even) td{background:#fafbfd}
+  .pink{background:var(--red-bg)!important}
+  .green{background:var(--green-bg)!important}
+  .fx{color:#7a4a00;background:#fff9ec;font-family:"SFMono-Regular",Consolas,monospace;font-size:12px;white-space:nowrap}
+  .tbl-note{font-size:13px;color:var(--muted);margin-top:8px}
+
+  /* word page */
+  .doc-shell{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:16px;align-items:start}
+  .doc{background:#fff;border:1px solid var(--line);border-radius:8px;padding:34px 34px 26px;
+    box-shadow:0 6px 22px rgba(20,30,50,.08);position:relative}
+  .doc h4{text-align:center;font-size:21px;letter-spacing:6px;margin:0}
+  .doc .sub{text-align:center;font-size:11.5px;color:#993333;margin:2px 0 16px}
+  .doc h5{font-size:14px;margin:16px 0 6px;color:var(--brand)}
+  table.wd{border-collapse:collapse;width:100%;font-size:13px}
+  table.wd td,table.wd th{border:1px solid #9fb3c8;padding:6px 8px;vertical-align:middle}
+  table.wd th{background:var(--brand-2);font-weight:700;text-align:center;font-size:12.5px}
+  table.wd td.lbl{background:var(--brand-2);font-weight:700;text-align:center;width:17%}
+  .box{border:1px solid #9fb3c8;border-radius:3px;padding:8px;font-size:13px;min-height:64px;background:#fff}
+  .sign{margin-top:14px;text-align:right;font-size:12px;color:#666}
+  .doc-foot{margin-top:6px;font-size:11px;color:#999;text-align:center}
+  .doc-side{display:flex;flex-direction:column;gap:12px}
+  .side-card{border:1px solid var(--line);border-radius:8px;padding:12px 14px;background:var(--soft);font-size:14px}
+  .side-card h3{margin-bottom:4px}
+  .side-card ol{margin:6px 0 0;padding-left:20px}
+  .side-card li{margin:2px 0}
+
+  /* payment */
+  .pay{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+  .pay div{border:1px solid var(--line);border-radius:8px;padding:14px;background:#fff}
+  .pay h3{color:var(--brand);margin-bottom:4px}
+
+  ul.clean{padding-left:20px;margin:8px 0}
+  ul.clean li{margin:4px 0}
+  footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--muted);font-size:13px;text-align:center}
+  .topnav{border-bottom:1px solid var(--line);padding:8px 0;background:#fff;font-size:14px}
+  .topnav .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px}
+
+  .checks{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px}
+  .check{border:1px solid var(--line);border-radius:8px;padding:12px;text-align:center;background:#fff}
+  .check b{display:block;font-size:20px;color:var(--brand)}
+  .check span{font-size:13px;color:var(--muted)}
+
+  @media (max-width:820px){
+    .grid2,.doc-shell,.pay{grid-template-columns:1fr}
+    .flow{grid-template-columns:1fr 1fr}
+    .checks{grid-template-columns:1fr 1fr}
+    h1{font-size:23px}
+    .doc{padding:22px 16px}
+  }
+  @media (max-width:420px){.flow{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="banner">本页全部姓名 / 分数 / 评语为虚构样例，仅用于展示模板效果 · <strong>脱敏样例，非客户成品</strong></div>
+<div class="topnav"><div class="wrap"><a href="../">← 全部样例</a><span class="muted small">Excel+Word 一人一档 · ¥59 / ¥149</span></div></div>
+
+<header class="hero">
+  <div class="wrap">
+    <h1>Excel + Word 一人一档 邮件合并模板</h1>
+    <p class="lead" style="margin-top:8px">在 Excel 总表里填一次数据，Word 就按「一人一页」自动生成每个人的档案。工号是主键，各项得分用同簿公式自动带出，加人只要往下复制行。</p>
+    <div class="hero-badges">
+      <span class="badge"><b>适用软件</b> Word 2016 / 365 / WPS</span>
+      <span class="badge"><b>数据源</b> 总表 + 5 张同簿分表</span>
+      <span class="badge"><b>公式</b> 同簿 VLOOKUP，无外部链接</span>
+      <span class="badge"><b>容量</b> 单表 500 行</span>
+    </div>
+    <div class="sample-flag">脱敏样例 · 页内所有数据均为虚构演示，非客户交付物</div>
+  </div>
+</header>
+
+<main>
+<section class="sec"><div class="wrap">
+  <span class="sec-no">01 这是什么</span>
+  <h2>一个 Excel 工作簿 + 一个 Word 主文档，把「填表」和「出档案」连起来</h2>
+  <p>适用于员工一档一页、绩效/测评/评语归档这类「同一张表、每人一份」的场景。</p>
+  <ul class="clean">
+    <li><b>主数据表</b>（Excel，6 个工作表）：总汇总表 + 专业能力 / 沟通协作 / 问题解决 / 互评记录 / 第三方评语 5 张同簿分表。工号作主键，总表用公式从分表自动取分。</li>
+    <li><b>Word 主文档</b>：13 个合并域，一行数据 = 一页档案，含基本信息、测评得分、第三方评语、综合小结、发展建议。</li>
+    <li><b>输入表</b>（CSV，13 列）：按固定列表头交回即可出成品，无需改模板结构。</li>
+    <li><b>工程细节</b>：公式全部是同簿引用（单独打开不弹「无法更新的外部链接」）；已禁用合并单元格；得分为 1–100 数据验证，&lt;60 自动标红、≥90 标绿。</li>
+  </ul>
+
+  <div class="flow">
+    <div class="step"><b>① 填总表</b><span>第 2 行起填工号、姓名、部门、岗位、测评日期、自评分、小结、建议</span></div>
+    <div class="step"><b>② 填分表</b><span>5 张分表按「工号 + 分数/评语」填，工号与总表一致</span></div>
+    <div class="step"><b>③ 开始邮件合并</b><span>Word → 邮件 → 选总表为数据源，域已预置</span></div>
+    <div class="step"><b>④ 完成并合并</b><span>编辑单个文档 → 全部，即得每人一页</span></div>
+  </div>
+</div></section>
+
+<section class="sec"><div class="wrap">
+  <span class="sec-no">02 价格 · 两档</span>
+  <h2>按交付方式分两档</h2>
+  <div class="grid2">
+    <div class="card">
+      <span class="tier-tag">模板档</span>
+      <div class="price">¥59</div>
+      <p class="muted small" style="margin-top:0">买模板，自己填</p>
+      <ul>
+        <li>Excel 总表（6 工作表，500 行容量）+ Word 主文档 + 13 列输入模板</li>
+        <li>一页纸使用说明（怎么填 / 怎么合并 / 怎么加行）</li>
+        <li>合计直接发你源文件，自己按需填人数</li>
+      </ul>
+    </div>
+    <div class="card feature">
+      <span class="tier-tag">成品档</span>
+      <div class="price">¥149</div>
+      <p class="muted small" style="margin-top:0">你给数据，我出成品</p>
+      <ul>
+        <li>包含 ¥59 模板档全部内容</li>
+        <li>你按 CSV 模板填好数据发回，我把 Excel 总表 + Word 生成好一并交付</li>
+        <li>合并结果按「一人一页」整理好，开箱即用</li>
+        <li>出成品前先给你预览一页核对字段</li>
+      </ul>
+    </div>
+  </div>
+  <p class="small muted" style="margin-top:12px">两档都基于同一套已做好的模板；成品档只是替你把数据填进模板并生成文档，不改变字段结构。</p>
+</div></section>
+
+<section class="sec"><div class="wrap">
+  <span class="sec-no">03 样例一 · Excel 总汇总表</span>
+  <h2>填好数据后，总表长这样</h2>
+  <p class="lead">下面是 3 行<strong>虚构</strong>演示数据。「得分 / 评语」列由同簿公式从 5 张分表按工号取回，不需要手填。</p>
+
+  <div class="tbl-scroll">
+  <table class="xl">
+    <thead>
+      <tr>
+        <th>工号</th><th>姓名</th><th>部门</th><th>岗位</th><th>测评日期</th>
+        <th>专业能力得分</th><th>沟通协作得分</th><th>问题解决得分</th><th>自评得分</th>
+        <th>互评均分</th><th>第三方评语</th><th>综合小结</th><th>发展建议</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="c">A001</td><td class="c">示例-张*</td><td class="c">市场部</td><td class="c">专员</td><td class="c">2026-12-01</td>
+        <td class="c">86</td><td class="c pink">78</td><td class="c">82</td><td class="c">80</td><td class="c">84</td>
+        <td class="wrap">示例评语：沟通顺畅，交付稳定。</td><td class="wrap"></td><td class="wrap"></td>
+      </tr>
+      <tr>
+        <td class="c">A002</td><td class="c">示例-李*</td><td class="c">技术部</td><td class="c">工程师</td><td class="c">2026-12-01</td>
+        <td class="c">72</td><td class="c">85</td><td class="c pink">64</td><td class="c">75</td><td class="c">76</td>
+        <td class="wrap">示例评语：需加强跨部门协作。</td><td class="wrap"></td><td class="wrap"></td>
+      </tr>
+      <tr>
+        <td class="c">A003</td><td class="c">示例-王*</td><td class="c">运营部</td><td class="c">主管</td><td class="c">2026-12-01</td>
+        <td class="c green">91</td><td class="c pink">69</td><td class="c">88</td><td class="c">88</td><td class="c">80</td>
+        <td class="wrap">示例评语：问题定位清晰，推进有力。</td><td class="wrap"></td><td class="wrap"></td>
+      </tr>
+      <tr>
+        <td class="c muted">…</td><td class="c muted">…</td><td class="c muted">…</td><td class="c muted">…</td><td class="c muted">…</td>
+        <td colspan="8" class="muted small" style="text-align:left">第 5 行起继续填人，公式自动跟随；单表最多 500 行。</td>
+      </tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="tbl-note">红底 = 低于 60，绿底 = 90 及以上（条件格式，可改阈值）。</p>
+
+  <h3 style="margin-top:22px">背后的取数公式（同簿，不引用外部文件）</h3>
+  <div class="tbl-scroll">
+  <table class="xl" style="min-width:720px">
+    <thead><tr><th>总表列</th><th>数据来自</th><th>第 2 行公式</th></tr></thead>
+    <tbody>
+      <tr><td class="c">专业能力得分</td><td class="c">专业能力 分表</td><td class="fx">=IFERROR(VLOOKUP($A2,专业能力!$A:$B,2,0),"")</td></tr>
+      <tr><td class="c">沟通协作得分</td><td class="c">沟通协作 分表</td><td class="fx">=IFERROR(VLOOKUP($A2,沟通协作!$A:$B,2,0),"")</td></tr>
+      <tr><td class="c">问题解决得分</td><td class="c">问题解决 分表</td><td class="fx">=IFERROR(VLOOKUP($A2,问题解决!$A:$B,2,0),"")</td></tr>
+      <tr><td class="c">互评均分</td><td class="c">互评记录 分表</td><td class="fx">=IFERROR(VLOOKUP($A2,互评记录!$A:$B,2,0),"")</td></tr>
+      <tr><td class="c">第三方评语</td><td class="c">第三方评语 分表</td><td class="fx">=IFERROR(VLOOKUP($A2,第三方评语!$A:$B,2,0),"")</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="tbl-note">工号对不上分表时该格留空，不会报错。加人行往下复制整行即可，<code>$A2</code> 会自动变成 <code>$A3</code>、<code>$A4</code>…</p>
+</div></section>
+
+<section class="sec"><div class="wrap">
+  <span class="sec-no">04 样例二 · Word 合并成品（一页）</span>
+  <h2>邮件合并后，每人得到一页这样的档案</h2>
+  <p class="lead">这是把 Word 主文档 13 个合并域按上表第 1 行（A001）渲染后的<strong>成品效果示意</strong>。实际导出为 Word 文档，一行数据生成一页。</p>
+
+  <div class="doc-shell">
+    <div class="doc">
+      <h4>员 工 一 人 一 档</h4>
+      <div class="sub">（脱敏样例 · 一行数据生成一页）</div>
+
+      <h5>一、基本信息</h5>
+      <table class="wd">
+        <tr><td class="lbl">工号</td><td class="c">A001</td><td class="lbl">姓名</td><td class="c">示例-张*</td></tr>
+        <tr><td class="lbl">部门</td><td class="c">市场部</td><td class="lbl">岗位</td><td class="c">专员</td></tr>
+        <tr><td class="lbl">测评日期</td><td class="c" colspan="3">2026-12-01</td></tr>
+      </table>
+
+      <h5>二、测评得分</h5>
+      <table class="wd">
+        <tr>
+          <th>专业能力得分</th><th>沟通协作得分</th><th>问题解决得分</th><th>自评得分</th><th>互评均分</th><th>备注</th>
+        </tr>
+        <tr>
+          <td class="c">86</td><td class="c">78</td><td class="c">82</td><td class="c">80</td><td class="c">84</td>
+          <td class="c muted small">满分 100</td>
+        </tr>
+      </table>
+
+      <h5>三、第三方评语</h5>
+      <div class="box">示例评语：沟通顺畅，交付稳定。</div>
+
+      <h5>四、综合小结</h5>
+      <div class="box" style="min-height:52px">本人在市场推广与渠道对接上投入稳定，本季度按期完成既定目标，数据交付零延误。</div>
+
+      <h5>五、发展建议</h5>
+      <div class="box" style="min-height:52px">建议加强跨部门项目的主动协同，持续沉淀渠道数据沉淀模板。</div>
+
+      <div class="sign">员工签字：____________&nbsp;&nbsp;&nbsp;&nbsp;日期：____________</div>
+      <div class="doc-foot">模板版本 v1 · 本页内容为虚构样例</div>
+    </div>
+
+    <div class="doc-side">
+      <div class="side-card">
+        <h3>怎么得到这一页</h3>
+        <ol>
+          <li>Word 打开模板 →「邮件」</li>
+          <li>「开始邮件合并」→ 选 <code>人员档案_总汇总表.xlsx</code></li>
+          <li>工作表选 <b>总汇总表</b>（域已预置）</li>
+          <li>「预览结果」核对</li>
+          <li>「完成并合并」→「编辑单个文档」→「全部」</li>
+        </ol>
+      </div>
+      <div class="side-card">
+        <h3>13 个域一一对应</h3>
+        <p class="small muted" style="margin:0">工号 · 姓名 · 部门 · 岗位 · 测评日期 · 专业能力得分 · 沟通协作得分 · 问题解决得分 · 自评得分 · 互评均分 · 第三方评语 · 综合小结 · 发展建议。列数 = 域数 = 13。</p>
+      </div>
+      <div class="side-card" style="background:var(--warn-bg);border-color:var(--warn-line)">
+        <h3 style="color:#7a4b00">样例说明</h3>
+        <p class="small" style="margin:0;color:#7a4b00">姓名已用 <b>张*</b> 形式遮挡，分数与评语均为编造，不对应任何真实员工。你的数据由你在本地填写，模板本身不含任何真实信息。</p>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section class="sec"><div class="wrap">
+  <span class="sec-no">05 付款与交付</span>
+  <h2>在闲鱼下单，付款后站内发直链</h2>
+  <div class="pay">
+    <div>
+      <h3>怎么付款</h3>
+      <p>在本页对应的<strong>闲鱼商品页</strong>拍下并付款，备注想要的档位（¥59 模板 / ¥149 成品）。</p>
+    </div>
+    <div>
+      <h3>怎么收货</h3>
+      <p>付款后通过<strong>闲鱼站内消息</strong>把下载直链发给你，<strong>几分钟内下发，最多不超过 24 小时</strong>。链接为文件直接下载，无需注册。</p>
+    </div>
+  </div>
+  <p class="small muted" style="margin-top:12px">只走闲鱼站内交易与站内发货；不通过私人转账、不加外部联系方式。成品档请先按 CSV 模板把数据填好发回，我生成后再交付。</p>
+</div></section>
+
+<section class="sec"><div class="wrap">
+  <span class="sec-no">06 说明与边界</span>
+  <h2>下单前需要知道的</h2>
+  <ul class="clean">
+    <li><b>本页是脱敏样例页</b>：展示的是模板填数后的效果，不是任何一个客户的成品，也不含任何真实员工数据。</li>
+    <li><b>数据在你手里</b>：模板档你自己在本地填，数据不离开你的电脑。成品档你发回的数据仅用于生成这次成品。</li>
+    <li><b>适用人数</b>：模板单表 500 行以内为标准配置；超出可在下单前说明。</li>
+    <li><b>不承诺使用效果</b>：本服务是表格与文档工具交付，不涉及对人员的评价结论或管理建议。</li>
+    <li><b>数据合规</b>：员工档案属于敏感信息，请在上传前自行判断是否脱敏、是否已获授权。</li>
+  </ul>
+
+  <div class="checks">
+    <div class="check"><b>13</b><span>Excel 列 / Word 域一一对应</span></div>
+    <div class="check"><b>5</b><span>张同簿分表自动取数</span></div>
+    <div class="check"><b>0</b><span>外部文件引用</span></div>
+    <div class="check"><b>500</b><span>行 / 表 标准容量</span></div>
+  </div>
+</div></section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>本页为模板效果演示页 · 样例数据全部虚构 · 非客户交付物</p>
+    <p class="small">Excel + Word 一人一档邮件合并模板 · 2026 · <a href="../">全部样例</a></p>
+  </div>
+</footer>
+</body>
+</html>
