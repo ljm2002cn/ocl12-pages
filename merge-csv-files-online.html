@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Merge CSV Files Online Free — In Your Browser, No Upload</title>
+<meta name="description" content="Merge two or more CSV files into one table online, free. Runs entirely in your browser — nothing is uploaded, no signup, no install. Headers are united, rows are de-duplicated.">
+<link rel="canonical" href="https://ljm2002cn.github.io/ocl12-pages/merge-csv-files-online.html">
+<meta property="og:title" content="Merge CSV Files Online Free — In Your Browser, No Upload">
+<meta property="og:description" content="Merge CSV files into one table, free, entirely in your browser. Nothing uploaded. Headers united, duplicates removed.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ljm2002cn.github.io/ocl12-pages/merge-csv-files-online.html">
+<style>
+  :root {
+    --bg: #f7f8fa; --card: #ffffff; --ink: #1f2933; --sub: #52606d; --line: #e1e6ec;
+    --accent: #1b7f5a; --accent-soft: #e6f4ee; --warn: #b45309; --warn-soft: #fdf3e3;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.65; font-size: 17px; overflow-x: hidden;
+  }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 20px 16px 56px; }
+  header.hero { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 24px 22px; margin-bottom: 18px; }
+  header.hero h1 { margin: 0 0 10px; font-size: 1.6rem; line-height: 1.3; }
+  header.hero p { margin: 0; color: var(--sub); }
+  .badges { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+  .badge { font-size: 0.82rem; background: var(--accent-soft); color: var(--accent); padding: 4px 10px; border-radius: 999px; font-weight: 600; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 20px; margin-bottom: 18px; }
+  .drop { border: 2px dashed #c4cdd8; border-radius: 12px; padding: 30px 18px; text-align: center; cursor: pointer; color: var(--sub); transition: border-color .15s, background .15s; }
+  .drop:hover, .drop.over { border-color: var(--accent); background: var(--accent-soft); }
+  .drop strong { color: var(--ink); }
+  #file { display: none; }
+  ul#list { list-style: none; padding: 0; margin: 14px 0 0; }
+  ul#list li { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 10px; margin-bottom: 8px; background: #fbfcfd; }
+  ul#list .name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  ul#list .meta { color: var(--sub); font-size: 0.85rem; white-space: nowrap; }
+  ul#list .rm { border: 1px solid var(--line); background: #fff; border-radius: 8px; padding: 4px 10px; cursor: pointer; font-size: 0.85rem; color: var(--sub); }
+  button.run { display: inline-block; margin-top: 8px; background: var(--accent); color: #fff; border: 0; border-radius: 10px; padding: 12px 22px; font-size: 1rem; font-weight: 600; cursor: pointer; }
+  button.run:disabled { background: #b7c2ce; cursor: not-allowed; }
+  #summary { margin-top: 14px; background: var(--accent-soft); border: 1px solid #cfe8dc; border-radius: 12px; padding: 14px 16px; }
+  #summary .cols { color: var(--sub); font-size: 0.86rem; margin-top: 6px; word-break: break-word; }
+  .hint { color: var(--warn); background: var(--warn-soft); border-radius: 10px; padding: 8px 12px; font-size: 0.88rem; margin: 12px 0 0; }
+  h2 { font-size: 1.2rem; margin: 0 0 12px; }
+  .faq details { border-top: 1px solid var(--line); padding: 10px 0; }
+  .faq summary { cursor: pointer; font-weight: 600; }
+  .faq details p { margin: 8px 0 0; color: var(--sub); }
+  .cta-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
+  @media (min-width: 600px) { .cta-grid { grid-template-columns: 1fr 1fr; } }
+  .cta-item { display: block; border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; text-decoration: none; color: var(--ink); background: #fbfcfd; transition: border-color .15s, box-shadow .15s; }
+  .cta-item:hover { border-color: var(--accent); box-shadow: 0 2px 10px rgba(27,127,90,.10); }
+  .cta-item .t { font-weight: 600; }
+  .cta-item .d { color: var(--sub); font-size: 0.86rem; margin-top: 4px; }
+  .cta-item .go { color: var(--accent); font-size: 0.86rem; font-weight: 600; margin-top: 8px; }
+  footer { color: var(--sub); font-size: 0.85rem; text-align: center; padding: 8px 0 0; }
+  footer a { color: var(--accent); }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <h1>Merge CSV Files Online — Free, Right in Your Browser</h1>
+    <p>Drop two or more CSV files and combine them into one clean table. Headers are united and duplicate rows are removed. It all runs on your device — nothing is uploaded to any server.</p>
+    <div class="badges">
+      <span class="badge">100% in-browser</span>
+      <span class="badge">No upload</span>
+      <span class="badge">No signup</span>
+      <span class="badge">Free</span>
+    </div>
+  </header>
+
+  <section class="card">
+    <div id="drop" class="drop" role="button" tabindex="0" aria-label="Choose CSV files">
+      <p><strong>Drag &amp; drop CSV files here</strong><br>or click to choose</p>
+      <input id="file" type="file" accept=".csv,text/csv" multiple>
+    </div>
+    <ul id="list"></ul>
+    <button id="run" class="run" type="button" disabled>Merge &amp; download</button>
+    <div id="summary" hidden></div>
+    <p class="hint" id="hint" hidden></p>
+  </section>
+
+  <section class="card">
+    <h2>How it works</h2>
+    <ol>
+      <li>Pick two or more <code>.csv</code> files that share a column structure — for example, monthly exports from the same tool.</li>
+      <li>The tool reads every header and builds one combined column set (the union of all headers, in first-seen order).</li>
+      <li>Rows are matched to the right columns by header name, identical rows are de-duplicated, and blank rows are skipped.</li>
+      <li>Click <em>Merge &amp; download</em> to save the result as a single UTF-8 CSV.</li>
+    </ol>
+    <p style="color:var(--sub);font-size:0.9rem;margin:10px 0 0">Need to merge <code>.xlsx</code> files? Open each in Excel/Sheets and “Save as CSV” first — this tool reads CSV only by design, so nothing leaves your browser.</p>
+  </section>
+
+  <section class="card faq">
+    <h2>Frequently asked questions</h2>
+    <details><summary>Are my files uploaded anywhere?</summary>
+      <p>No. All parsing and merging happens in your browser with JavaScript. There is no server call, no external script, and no analytics. Your data never leaves the page.</p></details>
+    <details><summary>What happens if the files have different columns?</summary>
+      <p>Columns are united by header name. A file missing a column simply leaves those cells blank in the merged output, so nothing is lost or misaligned.</p></details>
+    <details><summary>How are duplicates handled?</summary>
+      <p>After columns are aligned, exactly identical rows are removed and only the first one is kept. The summary tells you how many duplicates and blank rows were skipped.</p></details>
+    <details><summary>Is there a file size or row limit?</summary>
+      <p>No fixed limit — it depends on your device’s memory. Exports up to tens of thousands of rows merge fine on a normal laptop.</p></details>
+    <details><summary>Do you keep a copy?</summary>
+      <p>No copy is stored anywhere. Close the tab and everything is gone.</p></details>
+  </section>
+
+  <section class="card">
+    <h2>Merge a lot of files, or keep a clean, merged version?</h2>
+    <p style="color:var(--sub);margin:0 0 14px">The tool here is free and does one thing well: combining CSVs in your browser. If your data is messy — duplicate orders, inconsistent headers, several sheets to reconcile, or dates in three formats — a ready-made pack or a done-for-you cleanup saves the manual work.</p>
+    <div class="cta-grid">
+      <a class="cta-item" href="https://liujimmy4.gumroad.com/l/excel-cleanup-spreadsheet-merge">
+        <div class="t">Excel Data Cleanup &amp; Spreadsheet Merge</div>
+        <div class="d">Turn dirty exports into one clean, analysis-ready sheet — with a change log.</div>
+        <div class="go">View on Gumroad →</div>
+      </a>
+      <a class="cta-item" href="https://liujimmy4.gumroad.com/l/rbzkbz">
+        <div class="t">Spreadsheet Cleanup Toolkit</div>
+        <div class="d">Reusable templates and checklists to standardize messy spreadsheets.</div>
+        <div class="go">View on Gumroad →</div>
+      </a>
+      <a class="cta-item" href="https://liujimmy4.gumroad.com/l/excel-dashboard-chart-build">
+        <div class="t">Excel Dashboard &amp; Chart Package</div>
+        <div class="d">Turn your data into charts and a one-page dashboard for reports.</div>
+        <div class="go">View on Gumroad →</div>
+      </a>
+      <a class="cta-item" href="https://liujimmy4.gumroad.com/l/yaeed">
+        <div class="t">FBM Sourcing Pack</div>
+        <div class="d">A sourcing spreadsheet pack for Fulfillment-by-Merchant sellers.</div>
+        <div class="go">View on Gumroad →</div>
+      </a>
+    </div>
+    <p style="color:var(--sub);font-size:0.9rem;margin:16px 0 0">Outside the US, or prefer a local option? Support the free tools on
+      <a href="https://afdian.com/item/c5765deaf6af11f199da52540083324c">Afdian (爱发电)</a> — same cleanup work, priced in CNY.</p>
+  </section>
+
+  <footer>
+    <p>Free and private: every byte stays in your browser. Built for people who just want one clean CSV.</p>
+  </footer>
+</div>
+
+<script>
+/* ---------- CSV parse + merge (pure front-end, no dependencies, no network) ---------- */
+function parseCsv(text) {
+  if (text.charCodeAt(0) === 0xfeff) text = text.slice(1);
+  const rows = [];
+  let row = [], field = "", inQuotes = false;
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (inQuotes) {
+      if (c === '"') {
+        if (text[i + 1] === '"') { field += '"'; i++; }
+        else inQuotes = false;
+      } else {
+        field += c;
+      }
+    } else if (c === '"') {
+      inQuotes = true;
+    } else if (c === ",") {
+      row.push(field); field = "";
+    } else if (c === "\n") {
+      row.push(field); rows.push(row); row = []; field = "";
+    } else if (c === "\r") {
+      if (text[i + 1] !== "\n") { row.push(field); rows.push(row); row = []; field = ""; }
+    } else {
+      field += c;
+    }
+  }
+  if (field !== "" || row.length > 0) { row.push(field); rows.push(row); }
+  return rows;
+}
+
+function mergeTables(tables) {
+  const headers = [], seen = new Set();
+  for (const rows of tables) {
+    if (!rows.length) continue;
+    for (const h of rows[0]) {
+      const name = String(h).trim();
+      if (name === "" || seen.has(name)) continue;
+      seen.add(name); headers.push(name);
+    }
+  }
+  const out = [], dupe = new Set();
+  let dupCount = 0, emptySkipped = 0, dataRows = 0;
+  for (const rows of tables) {
+    if (rows.length < 2) continue;
+    const hdr = rows[0].map(h => String(h).trim());
+    for (let r = 1; r < rows.length; r++) {
+      const src = rows[r];
+      if (src.every(c => String(c).trim() === "")) { emptySkipped++; continue; }
+      dataRows++;
+      const obj = {};
+      for (let c = 0; c < hdr.length; c++) {
+        const name = hdr[c];
+        if (name === "" || name in obj) continue;
+        obj[name] = src[c] == null ? "" : src[c];
+      }
+      const line = headers.map(h => (h in obj ? obj[h] : ""));
+      const key = JSON.stringify(line);
+      if (dupe.has(key)) { dupCount++; continue; }
+      dupe.add(key); out.push(line);
+    }
+  }
+  return { headers, rows: out, stats: { dupCount, emptySkipped, dataRows } };
+}
+
+function toCsv(headers, rows) {
+  const esc = v => {
+    const s = String(v == null ? "" : v);
+    return /[",\r\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+  };
+  const lines = [headers.map(esc).join(",")].concat(rows.map(r => r.map(esc).join(",")));
+  return "\ufeff" + lines.join("\r\n") + "\r\n";
+}
+
+/* ---------- UI ---------- */
+const dropEl = document.getElementById("drop");
+const fileEl = document.getElementById("file");
+const listEl = document.getElementById("list");
+const runEl = document.getElementById("run");
+const sumEl = document.getElementById("summary");
+const hintEl = document.getElementById("hint");
+const files = []; // { name, size, rows }
+
+function fmtSize(n) { return n < 1024 ? n + " B" : (n / 1024).toFixed(1) + " KB"; }
+
+function render() {
+  listEl.innerHTML = "";
+  files.forEach((f, i) => {
+    const li = document.createElement("li");
+    const name = document.createElement("span");
+    name.className = "name"; name.textContent = f.name; name.title = f.name;
+    const meta = document.createElement("span");
+    meta.className = "meta";
+    meta.textContent = fmtSize(f.size) + " · " + Math.max(0, f.rows.length - 1) + " rows";
+    const rm = document.createElement("button");
+    rm.className = "rm"; rm.type = "button"; rm.textContent = "Remove";
+    rm.addEventListener("click", () => { files.splice(i, 1); sumEl.hidden = true; render(); });
+    li.append(name, meta, rm);
+    listEl.appendChild(li);
+  });
+  runEl.disabled = files.length < 2;
+}
+
+async function addFiles(fileList) {
+  const picked = [...fileList].filter(f => /\.csv$/i.test(f.name) || f.type === "text/csv");
+  const skipped = fileList.length - picked.length;
+  for (const f of picked) {
+    try {
+      const text = await f.text();
+      files.push({ name: f.name, size: f.size, rows: parseCsv(text) });
+    } catch (e) { console.warn("read failed:", f.name, e); }
+  }
+  sumEl.hidden = true;
+  render();
+  if (skipped > 0) {
+    hintEl.hidden = false;
+    hintEl.textContent = "Skipped " + skipped + " non-CSV file(s). For .xlsx, save as CSV first.";
+  } else { hintEl.hidden = true; }
+}
+
+dropEl.addEventListener("click", () => fileEl.click());
+dropEl.addEventListener("keydown", e => {
+  if (e.key === "Enter" || e.key === " ") { e.preventDefault(); fileEl.click(); }
+});
+fileEl.addEventListener("change", () => { if (fileEl.files.length) addFiles(fileEl.files); fileEl.value = ""; });
+["dragenter", "dragover"].forEach(ev => dropEl.addEventListener(ev, e => { e.preventDefault(); dropEl.classList.add("over"); }));
+["dragleave", "drop"].forEach(ev => dropEl.addEventListener(ev, e => { e.preventDefault(); dropEl.classList.remove("over"); }));
+dropEl.addEventListener("drop", e => { if (e.dataTransfer && e.dataTransfer.files.length) addFiles(e.dataTransfer.files); });
+
+runEl.addEventListener("click", () => {
+  if (files.length < 2) return;
+  const result = mergeTables(files.map(f => f.rows));
+  if (!result.headers.length) {
+    sumEl.hidden = false; sumEl.textContent = "No headers found — check that the files are valid CSV.";
+    return;
+  }
+  const csv = toCsv(result.headers, result.rows);
+  const blob = new Blob([csv], { type: "text/csv;charset=utf-8" });
+  const url = URL.createObjectURL(blob);
+  const d = new Date(); const pad = n => String(n).padStart(2, "0");
+  const stamp = d.getFullYear() + pad(d.getMonth() + 1) + pad(d.getDate()) + "-" + pad(d.getHours()) + pad(d.getMinutes());
+  const a = document.createElement("a");
+  a.href = url; a.download = "merged-" + stamp + ".csv";
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 3000);
+
+  const s = result.stats;
+  sumEl.hidden = false; sumEl.innerHTML = "";
+  const p1 = document.createElement("div");
+  p1.innerHTML = "Done: merged <b>" + files.length + "</b> files, read <b>" + s.dataRows +
+    "</b> rows, removed <b>" + s.dupCount + "</b> duplicates, skipped <b>" + s.emptySkipped +
+    "</b> blank rows — output <b>" + result.rows.length + "</b> rows.";
+  const p2 = document.createElement("div");
+  p2.className = "cols";
+  p2.textContent = "Output columns (" + result.headers.length + "): " + result.headers.join(" · ");
+  sumEl.append(p1, p2);
+});
+</script>
+</body>
+</html>
