@@ -32,6 +32,19 @@
   footer { margin-top:24px; text-align:center; font-size:0.9rem; }
   footer a { color:var(--accent); }
   @media (max-width:420px) { .wrap { padding:16px 12px 40px; } header h1 { font-size:1.24rem; } }
+  /* relink: related-tools */
+  nav.relink {
+    display: flex; flex-wrap: wrap; gap: 8px;
+    margin: 22px 0 0; font-size: 0.9rem;
+  }
+  nav.relink::before {
+    content: "相关工具 / Related"; flex: 1 0 100%;
+    font-weight: 600; color: var(--sub, #52606d); font-size: 0.82rem;
+  }
+  nav.relink a {
+    color: var(--accent, #1b7f5a); text-decoration: none; background: var(--card, #fff);
+    border: 1px solid var(--line, #e1e6ec); border-radius: 999px; padding: 4px 12px;
+  }
 </style>
 </head>
 <body>
@@ -79,6 +92,17 @@
 
     <p class="author">更新于 2026-12-13。XLOOKUP 写法更新但旧版 Excel / WPS 可能不支持；文中公式在 Excel 与 WPS 常用版本可用。</p>
   </article>
+
+
+  <nav class="relink" aria-label="相关工具">
+    <!-- 相关工具：7 页互链，避免自链 -->
+    <a href="excel-tool.html">CSV 合并</a>
+    <a href="csv-dedupe.html">CSV 去重</a>
+    <a href="excel-split.html">Excel 拆表</a>
+    <a href="excel-checklist.html">合并前自查清单</a>
+    <a href="merge-excel-tables.html">教程：多表合并成一个</a>
+    <a href="csv-dedupe-guide.html">教程：CSV 去重怎么去</a>
+  </nav>
 
   <footer>
     需要人工帮你清洗、对账或做成汇总表？<a href="https://afdian.com/item/c5765deaf6af11f199da52540083324c">爱发电 · 表格清洗合并</a>
