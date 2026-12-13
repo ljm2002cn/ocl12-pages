@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VLOOKUP 合并多表：公式写对、错位排查一次讲清</title>
+<meta name="description" content="VLOOKUP 合并多表的完整步骤：主键格式统一、查找区域首列必须是键、锁定区域、精确匹配、IFERROR 标出未匹配。附 6 个最常见错误。">
+<meta name="keywords" content="VLOOKUP 合并多表, VLOOKUP, 合并表格, 跨表匹配, XLOOKUP">
+<link rel="canonical" href="https://ljm2002cn.github.io/ocl12-pages/vlookup-merge-tables.html">
+<style>
+  :root { --bg:#f7f8fa; --card:#fff; --ink:#1f2933; --sub:#52606d; --line:#e1e6ec; --accent:#1b7f5a; --soft:#e6f4ee; --warn:#b45309; --warn-soft:#fdf3e3; }
+  * { box-sizing:border-box; }
+  html { -webkit-text-size-adjust:100%; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif; line-height:1.85; font-size:17px; }
+  .wrap { max-width:720px; margin:0 auto; padding:20px 16px 48px; }
+  header { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:22px 20px; margin-bottom:16px; }
+  header h1 { margin:0 0 10px; font-size:1.45rem; line-height:1.4; }
+  header p { margin:0; color:var(--sub); font-size:0.97rem; }
+  .badge { display:inline-block; background:var(--soft); color:var(--accent); font-size:0.78rem; font-weight:600; padding:3px 10px; border-radius:999px; margin-bottom:10px; }
+  .cta { display:block; background:var(--accent); color:#fff; text-decoration:none; text-align:center; font-weight:600; padding:12px 16px; border-radius:10px; margin:14px 0 18px; }
+  .cta small { display:block; font-weight:400; font-size:0.82rem; opacity:0.9; margin-top:2px; }
+  article { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:20px 20px 8px; }
+  h2 { font-size:1.12rem; margin:26px 0 8px; }
+  p { margin:0 0 12px; }
+  ol, ul { margin:0 0 14px; padding-left:22px; }
+  li { margin-bottom:6px; }
+  code { background:#eef2f6; border-radius:4px; padding:1px 5px; font-size:0.9em; font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; }
+  .tip { background:var(--warn-soft); color:var(--warn); border-radius:8px; padding:8px 12px; font-size:0.9rem; margin:0 0 12px; }
+  .prev { display:flex; flex-wrap:wrap; gap:8px; margin:20px 0 0; font-size:0.9rem; }
+  .prev a { color:var(--accent); background:var(--bg); border:1px solid var(--line); border-radius:999px; padding:4px 12px; text-decoration:none; }
+  .author { color:var(--sub); font-size:0.85rem; margin-top:18px; }
+  footer { margin-top:24px; text-align:center; font-size:0.9rem; }
+  footer a { color:var(--accent); }
+  @media (max-width:420px) { .wrap { padding:16px 12px 40px; } header h1 { font-size:1.24rem; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <span class="badge">免费教程 · 5 分钟能照做</span>
+    <h1>VLOOKUP 合并多表：公式写对、错位排查一次讲清</h1>
+    <p>VLOOKUP 不是把两张表摞起来，而是「按主键从另一张表补列」。行数不同、顺序不同都没关系，但主键格式和查找区域必须先对齐。</p>
+  </header>
+
+  <a class="cta" href="excel-tool.html">如果只是把多张表按行合并成一张，用免费在线合并工具<small>拖入多个 CSV，浏览器本地合并、去重，不上传文件</small></a>
+
+  <article>
+    <h2>问题：为什么 VLOOKUP 会「查不到」或「查错行」</h2>
+    <p>最常见的不是公式写不出来，而是数据不匹配：一边主键是文本「00123」，另一边是数字 123；左边多了一个空格；查找区域没有锁定，往下拉时区域跟着滑走。结果表现为一堆 #N/A，或者第二行开始全部错位。</p>
+    <p>先分清两种需求：把两张表的列拼到一起、行数不变，是 VLOOKUP 的活；把多张表的行摞到一起、列不变，那是按行合并，用免费合并工具更快，不必写公式。</p>
+
+    <h2>步骤</h2>
+    <ol>
+      <li><strong>确定唯一主键。</strong>两张表都要有同一把钥匙，且格式一致。先用 <code>=LEN()</code> 看长度、用 <code>=TRIM()</code> 去空格，确认两边真的一样。</li>
+      <li><strong>把结果列建在目标表。</strong>例如在 C2 写：<code>=VLOOKUP($A2, 源表!$A:$D, 3, FALSE)</code>。第一参数是当前表主键；第二参数区域的第一列必须是源表主键；第三参数数「返回区域第几列」。</li>
+      <li><strong>锁定查找区域。</strong>用 <code>$A:$D</code> 这类绝对引用，向下填充时才不会偏移。这是错位的第一大原因。</li>
+      <li><strong>精确匹配。</strong>第四参数写 <code>FALSE</code> 或 <code>0</code>；省略或写 TRUE 会做近似匹配，排序不对时结果完全不可信。</li>
+      <li><strong>标出未匹配。</strong>用 <code>=IFERROR(VLOOKUP(...),"未找到")</code> 包一层，先看清有多少行没查到，再决定是补数据还是保留空值。</li>
+      <li><strong>校验。</strong>核对目标表行数、匹配数，抽查 5 行与原表逐字段比对，确认没有错列。</li>
+      <li><strong>多表串联。</strong>需要从第三张表继续补列时，可以在已有结果上再套一层 VLOOKUP，或先在源表把需要的列合成一张，减少嵌套层数，以后改起来也容易。</li>
+    </ol>
+
+    <h2>常见坑</h2>
+    <ul>
+      <li><strong>文本 vs 数字。</strong>「00123」和 123 在 Excel 眼里不是同一个值。统一转文本或统一转数值。</li>
+      <li><strong>空格和不可见字符。</strong>从网页或系统复制的主键常带空格，用 <code>TRIM</code> / 分列清洗后再匹配。</li>
+      <li><strong>忘记锁定区域。</strong>下拉后区域整体下移，越往下越错。检查公式里的 <code>$</code>。</li>
+      <li><strong>第四参数写错。</strong>TRUE 或省略会近似匹配，数据没排序时结果随机，极其危险。</li>
+      <li><strong>源表中间插列。</strong>返回列号是「区域第几列」，源表插一列，后面全部错一位。改用 <code>MATCH</code> 定位列或 XLOOKUP。</li>
+      <li><strong>主键重复。</strong>源表同一主键出现两次时，VLOOKUP 只返回第一条，不会报错。先用去重工具把源表主键清一遍。</li>
+      <li><strong>整列引用太慢。</strong>十万行以上的表，<code>$A:$D</code> 整列引用会明显变慢；限定到实际数据范围，或改用 XLOOKUP / INDEX+MATCH，速度会好很多。</li>
+    </ul>
+
+    <div class="prev">
+      <a href="merge-excel-tables.html">相关：Excel 多个表格合并成一个</a>
+      <a href="csv-dedupe-guide.html">相关：CSV 去重怎么去</a>
+    </div>
+
+    <p class="author">更新于 2026-12-13。XLOOKUP 写法更新但旧版 Excel / WPS 可能不支持；文中公式在 Excel 与 WPS 常用版本可用。</p>
+  </article>
+
+  <footer>
+    需要人工帮你清洗、对账或做成汇总表？<a href="https://afdian.com/item/c5765deaf6af11f199da52540083324c">爱发电 · 表格清洗合并</a>
+  </footer>
+
+</div>
+</body>
+</html>
