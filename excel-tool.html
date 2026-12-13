@@ -146,6 +146,15 @@
   }
   footer { margin-top: 26px; text-align: center; color: var(--sub); font-size: 0.85rem; }
   footer p { margin: 10px 0 0; }
+  nav.tools {
+    display: flex; flex-wrap: wrap; gap: 8px;
+    margin: 0 0 18px; font-size: 0.9rem;
+  }
+  nav.tools a {
+    color: var(--accent); text-decoration: none; background: var(--card);
+    border: 1px solid var(--line); border-radius: 999px; padding: 4px 12px;
+  }
+  nav.tools a[aria-current="page"] { background: var(--accent-soft); border-color: var(--accent); font-weight: 600; }
   @media (max-width: 420px) {
     body { font-size: 16px; }
     header.hero h1 { font-size: 1.22rem; }
@@ -161,6 +170,12 @@
     <h1>Excel 合并工具 · 免费在线合并 CSV<br>Merge CSV Online, Free</h1>
     <p>给需要把多张 CSV 合成一张主表的人：拖入文件，自动对齐表头、整行去重、跳过空行，然后下载。全程在你的浏览器里完成，不上传、不联网。Free online merge CSV tool — combine CSV files into one table without uploading anything.</p>
   </header>
+
+  <nav class="tools" aria-label="免费工具">
+    <a href="excel-tool.html" aria-current="page">CSV 合并</a>
+    <a href="csv-dedupe.html">CSV 去重</a>
+    <a href="excel-split.html">Excel 拆表</a>
+  </nav>
 
   <main>
     <div id="drop" class="drop" tabindex="0" role="button" aria-label="选择或拖入 CSV 文件">
