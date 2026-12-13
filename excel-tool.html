@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CSV 合并小工具（浏览器本地运行）</title>
+<meta name="description" content="拖入 2 个以上 CSV，在本机浏览器里合并成一张主表并下载。整行去重、跳过空行、表头取并集。不上传、不联网、无外部依赖。">
+<style>
+  :root {
+    --bg: #f7f8fa;
+    --card: #ffffff;
+    --ink: #1f2933;
+    --sub: #52606d;
+    --line: #e1e6ec;
+    --accent: #1b7f5a;
+    --accent-soft: #e6f4ee;
+    --warn: #b45309;
+    --warn-soft: #fdf3e3;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB",
+                 "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+    line-height: 1.7;
+    font-size: 17px;
+    overflow-x: hidden;
+  }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 20px 16px 48px; }
+  header.hero {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 22px 20px;
+    margin-bottom: 18px;
+  }
+  header.hero h1 { margin: 0 0 8px; font-size: 1.4rem; line-height: 1.35; }
+  header.hero p { margin: 0; color: var(--sub); font-size: 0.96rem; }
+  .badge {
+    display: inline-block;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-size: 0.8rem;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 999px;
+    margin-bottom: 12px;
+  }
+  .drop {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    width: 100%;
+    min-height: 150px;
+    padding: 24px 16px;
+    background: var(--card);
+    border: 2px dashed #bcccdc;
+    border-radius: 14px;
+    text-align: center;
+    cursor: pointer;
+    user-select: none;
+  }
+  .drop:hover, .drop:focus-visible, .drop.over {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+    outline: none;
+  }
+  .drop strong { font-size: 1.05rem; }
+  .drop span { color: var(--sub); font-size: 0.9rem; }
+  .hint {
+    margin: 10px 0 0;
+    color: var(--warn);
+    background: var(--warn-soft);
+    border-radius: 8px;
+    padding: 8px 12px;
+    font-size: 0.88rem;
+  }
+  ul.list { list-style: none; margin: 14px 0 0; padding: 0; }
+  ul.list li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 10px 14px;
+    margin-bottom: 8px;
+    font-size: 0.92rem;
+  }
+  ul.list .name {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  ul.list .meta { flex: 0 0 auto; color: var(--sub); font-size: 0.85rem; }
+  ul.list .rm {
+    flex: 0 0 auto;
+    border: none;
+    background: #f0f4f8;
+    color: var(--sub);
+    border-radius: 8px;
+    padding: 4px 10px;
+    font-size: 0.85rem;
+    cursor: pointer;
+  }
+  .summary {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 14px 16px;
+    margin-top: 14px;
+    font-size: 0.92rem;
+  }
+  .summary b { color: var(--accent); }
+  .summary .cols { color: var(--sub); word-break: break-all; font-size: 0.86rem; }
+  .btn {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    text-align: center;
+    text-decoration: none;
+    font-weight: 600;
+    border-radius: 10px;
+    padding: 13px 16px;
+    font-size: 1rem;
+    margin-top: 14px;
+    border: none;
+    cursor: pointer;
+  }
+  .btn-primary { background: var(--accent); color: #fff; }
+  .btn-primary:disabled { background: #a7c4b8; cursor: not-allowed; }
+  .btn-ghost {
+    background: #fff;
+    color: var(--accent);
+    border: 1.5px solid var(--accent);
+  }
+  footer { margin-top: 26px; text-align: center; color: var(--sub); font-size: 0.85rem; }
+  footer p { margin: 10px 0 0; }
+  @media (max-width: 420px) {
+    body { font-size: 16px; }
+    header.hero h1 { font-size: 1.22rem; }
+    .wrap { padding: 16px 12px 40px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <span class="badge">免费 · 本地运行</span>
+    <h1>CSV 合并小工具</h1>
+    <p>给需要把多张 CSV 合成一张主表的人：拖入文件，自动对齐表头、整行去重、跳过空行，然后下载。全程在你的浏览器里完成，不上传、不联网。</p>
+  </header>
+
+  <main>
+    <div id="drop" class="drop" tabindex="0" role="button" aria-label="选择或拖入 CSV 文件">
+      <strong>把 CSV 拖到这里</strong>
+      <span>或点此选择文件（至少 2 个）</span>
+      <input id="file" type="file" accept=".csv,text/csv" multiple hidden>
+    </div>
+
+    <p class="hint">.xlsx 不能直接拖入，请先在 Excel / WPS 里「另存为 CSV」；一个工作簿有多个 Sheet 时，请分别另存。</p>
+
+    <ul id="list" class="list"></ul>
+    <div id="summary" class="summary" hidden></div>
+
+    <button id="run" class="btn btn-primary" disabled>合并并下载 CSV</button>
+  </main>
+
+  <footer>
+    <a class="btn btn-ghost" href="https://afdian.com/item/c5765deaf6af11f199da52540083324c">表格清洗 / 合并 · 爱发电</a>
+    <p>本工具免费；所有解析与合并都在本页完成，不上传服务器、不加载任何外部脚本。</p>
+  </footer>
+
+</div>
+<script>
+/* ---------- CSV 解析与合并（纯前端，无依赖） ---------- */
+// === MERGE-CORE-BEGIN ===
+function parseCsv(text) {
+  if (text.charCodeAt(0) === 0xfeff) text = text.slice(1);
+  const rows = [];
+  let row = [], field = "", inQuotes = false;
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (inQuotes) {
+      if (c === '"') {
+        if (text[i + 1] === '"') { field += '"'; i++; }
+        else inQuotes = false;
+      } else {
+        field += c;
+      }
+    } else if (c === '"') {
+      inQuotes = true;
+    } else if (c === ",") {
+      row.push(field); field = "";
+    } else if (c === "\n") {
+      row.push(field); rows.push(row); row = []; field = "";
+    } else if (c === "\r") {
+      if (text[i + 1] !== "\n") { row.push(field); rows.push(row); row = []; field = ""; }
+    } else {
+      field += c;
+    }
+  }
+  if (field !== "" || row.length > 0) { row.push(field); rows.push(row); }
+  return rows;
+}
+
+function mergeTables(tables) {
+  const headers = [], seen = new Set();
+  for (const rows of tables) {
+    if (!rows.length) continue;
+    for (const h of rows[0]) {
+      const name = String(h).trim();
+      if (name === "" || seen.has(name)) continue;
+      seen.add(name); headers.push(name);
+    }
+  }
+  const out = [], dupe = new Set();
+  let dupCount = 0, emptySkipped = 0, dataRows = 0;
+  for (const rows of tables) {
+    if (rows.length < 2) continue;
+    const hdr = rows[0].map(h => String(h).trim());
+    for (let r = 1; r < rows.length; r++) {
+      const src = rows[r];
+      if (src.every(c => String(c).trim() === "")) { emptySkipped++; continue; }
+      dataRows++;
+      const obj = {};
+      for (let c = 0; c < hdr.length; c++) {
+        const name = hdr[c];
+        if (name === "" || name in obj) continue;
+        obj[name] = src[c] == null ? "" : src[c];
+      }
+      const line = headers.map(h => (h in obj ? obj[h] : ""));
+      const key = JSON.stringify(line);
+      if (dupe.has(key)) { dupCount++; continue; }
+      dupe.add(key); out.push(line);
+    }
+  }
+  return { headers, rows: out, stats: { dupCount, emptySkipped, dataRows } };
+}
+
+function toCsv(headers, rows) {
+  const esc = v => {
+    const s = String(v == null ? "" : v);
+    return /[",\r\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+  };
+  const lines = [headers.map(esc).join(",")].concat(rows.map(r => r.map(esc).join(",")));
+  return "\ufeff" + lines.join("\r\n") + "\r\n";
+}
+// === MERGE-CORE-END ===
+
+/* ---------- 页面交互 ---------- */
+const dropEl = document.getElementById("drop");
+const fileEl = document.getElementById("file");
+const listEl = document.getElementById("list");
+const runEl = document.getElementById("run");
+const sumEl = document.getElementById("summary");
+const files = []; // { name, size, rows }
+
+function fmtSize(n) {
+  return n < 1024 ? n + " B" : (n / 1024).toFixed(1) + " KB";
+}
+
+function render() {
+  listEl.innerHTML = "";
+  files.forEach((f, i) => {
+    const li = document.createElement("li");
+    const name = document.createElement("span");
+    name.className = "name";
+    name.textContent = f.name;
+    name.title = f.name;
+    const meta = document.createElement("span");
+    meta.className = "meta";
+    meta.textContent = fmtSize(f.size) + " · " + Math.max(0, f.rows.length - 1) + " 行";
+    const rm = document.createElement("button");
+    rm.className = "rm";
+    rm.type = "button";
+    rm.textContent = "移除";
+    rm.addEventListener("click", () => { files.splice(i, 1); sumEl.hidden = true; render(); });
+    li.append(name, meta, rm);
+    listEl.appendChild(li);
+  });
+  runEl.disabled = files.length < 2;
+}
+
+async function addFiles(fileList) {
+  const picked = [...fileList].filter(f => /\.csv$/i.test(f.name) || f.type === "text/csv");
+  const skipped = fileList.length - picked.length;
+  for (const f of picked) {
+    try {
+      const text = await f.text();
+      files.push({ name: f.name, size: f.size, rows: parseCsv(text) });
+    } catch (e) {
+      console.warn("读取失败:", f.name, e);
+    }
+  }
+  sumEl.hidden = true;
+  render();
+  if (skipped > 0) {
+    const p = document.createElement("p");
+    p.className = "hint";
+    p.textContent = "已跳过 " + skipped + " 个非 CSV 文件（.xlsx 请先另存为 CSV）。";
+    listEl.after(p);
+  }
+}
+
+async function readAll(fileList) {
+  return Promise.all([...fileList].map(async f => ({ name: f.name, text: await f.text(), size: f.size })));
+}
+
+dropEl.addEventListener("click", () => fileEl.click());
+dropEl.addEventListener("keydown", e => {
+  if (e.key === "Enter" || e.key === " ") { e.preventDefault(); fileEl.click(); }
+});
+fileEl.addEventListener("change", () => {
+  if (fileEl.files.length) addFiles(fileEl.files);
+  fileEl.value = "";
+});
+["dragenter", "dragover"].forEach(ev =>
+  dropEl.addEventListener(ev, e => { e.preventDefault(); dropEl.classList.add("over"); }));
+["dragleave", "drop"].forEach(ev =>
+  dropEl.addEventListener(ev, e => { e.preventDefault(); dropEl.classList.remove("over"); }));
+dropEl.addEventListener("drop", e => {
+  if (e.dataTransfer && e.dataTransfer.files.length) addFiles(e.dataTransfer.files);
+});
+
+runEl.addEventListener("click", () => {
+  if (files.length < 2) return;
+  const result = mergeTables(files.map(f => f.rows));
+  if (!result.headers.length) {
+    sumEl.hidden = false;
+    sumEl.textContent = "没有读到表头，请检查文件是否为 CSV。";
+    return;
+  }
+  const csv = toCsv(result.headers, result.rows);
+  const blob = new Blob([csv], { type: "text/csv;charset=utf-8" });
+  const url = URL.createObjectURL(blob);
+  const d = new Date();
+  const pad = n => String(n).padStart(2, "0");
+  const stamp = d.getFullYear() + pad(d.getMonth() + 1) + pad(d.getDate()) + "-" + pad(d.getHours()) + pad(d.getMinutes());
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "merged-" + stamp + ".csv";
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 3000);
+
+  const s = result.stats;
+  sumEl.hidden = false;
+  sumEl.innerHTML = "";
+  const p1 = document.createElement("div");
+  p1.innerHTML = "合并完成：<b>" + files.length + "</b> 个文件，读入 <b>" + s.dataRows +
+    "</b> 行，去掉重复 <b>" + s.dupCount + "</b> 行，跳过空行 <b>" + s.emptySkipped +
+    "</b> 行，输出 <b>" + result.rows.length + "</b> 行。";
+  const p2 = document.createElement("div");
+  p2.className = "cols";
+  p2.textContent = "输出列（" + result.headers.length + "）：" + result.headers.join(" · ");
+  sumEl.append(p1, p2);
+});
+</script>
+</body>
+</html>
