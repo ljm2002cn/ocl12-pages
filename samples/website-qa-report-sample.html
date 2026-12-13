@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pre-Launch Website QA Report — demo-bakery.example (sample)</title>
+<style>
+  :root { --ink:#1d2733; --muted:#5b6775; --line:#d7dde5; --bg:#f5f7fa; --card:#ffffff;
+          --pass:#1e7a4a; --pass-bg:#e7f4ec; --fail:#b23a48; --fail-bg:#fdecea;
+          --und:#8a5a00; --und-bg:#fff3cd; --brand:#1f3a5f; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:15px/1.55 -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; }
+  header { background:var(--brand); color:#fff; padding:34px 0 30px; }
+  .wrap { max-width:980px; margin:0 auto; padding:0 24px; }
+  header h1 { margin:0 0 8px; font-size:26px; font-weight:650; letter-spacing:.2px; }
+  header .sub { color:#c9d6e3; font-size:14px; }
+  .meta { display:flex; gap:26px; flex-wrap:wrap; margin-top:16px; font-size:13px; color:#dbe6ef; }
+  .meta b { color:#fff; font-weight:600; }
+  main { padding:28px 0 44px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:20px 22px; margin-bottom:18px; }
+  h2 { font-size:17px; margin:0 0 12px; color:var(--brand); letter-spacing:.2px; }
+  .note { font-size:13px; color:var(--muted); margin-top:10px; }
+  table { width:100%; border-collapse:collapse; font-size:13.5px; }
+  th, td { text-align:left; padding:9px 10px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { background:#eef2f6; color:#34445a; font-weight:600; font-size:12.5px; text-transform:uppercase; letter-spacing:.4px; }
+  tr:last-child td { border-bottom:none; }
+  .badge { display:inline-block; padding:2px 9px; border-radius:999px; font-size:12px; font-weight:650; }
+  .pass { color:var(--pass); background:var(--pass-bg); }
+  .fail { color:var(--fail); background:var(--fail-bg); }
+  .und  { color:var(--und);  background:var(--und-bg); }
+  .finding { border:1px solid var(--line); border-radius:8px; padding:16px 18px; margin-bottom:14px; }
+  .finding h3 { margin:0 0 4px; font-size:15px; }
+  .finding .path { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size:13px; color:var(--muted); }
+  .finding ul { margin:8px 0 0 20px; padding:0; }
+  .finding li { margin:3px 0; }
+  code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size:12.5px; background:#f0f3f7; padding:1px 5px; border-radius:4px; }
+  .shots { display:flex; gap:12px; flex-wrap:wrap; margin-top:6px; }
+  .shot { flex:1 1 260px; border:1px dashed #b9c3cf; border-radius:8px; background:#fafbfc; height:120px; display:flex; align-items:center; justify-content:center; color:#8a97a7; font-size:12.5px; }
+  footer { color:var(--muted); font-size:12px; padding:0 0 40px; }
+  .kpi { display:flex; gap:14px; flex-wrap:wrap; margin-top:6px; }
+  .kpi div { background:#f0f4f8; border:1px solid var(--line); border-radius:8px; padding:10px 14px; min-width:120px; }
+  .kpi b { display:block; font-size:20px; color:var(--brand); }
+  .kpi span { font-size:12px; color:var(--muted); }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>Pre-Launch Website QA Report</h1>
+    <div class="sub">Read-only check · sample site · prepared as a delivery sample</div>
+    <div class="meta">
+      <span>Site: <b>https://demo-bakery.example</b></span>
+      <span>Date: <b>2026-12-13</b></span>
+      <span>Viewport: <b>Chrome 1440×900</b></span>
+      <span>Mode: <b>Read-only</b></span>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+  <div class="card">
+    <h2>Summary</h2>
+    <div class="kpi">
+      <div><b>3</b><span>paths checked</span></div>
+      <div><b>1</b><span>Pass</span></div>
+      <div><b>1</b><span>Fail</span></div>
+      <div><b>1</b><span>Undetermined</span></div>
+    </div>
+    <div class="note">All findings were collected on page load. No form was filled or submitted, no login was used, and no request was made that changes site data.</div>
+  </div>
+
+  <div class="card">
+    <h2>Path results</h2>
+    <table>
+      <thead>
+        <tr><th>#</th><th>Path</th><th>HTTP</th><th>Title</th><th>H1</th><th>Form controls</th><th>Console errors</th><th>Verdict</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>1</td><td><code>/</code></td><td>200</td><td>Demo Bakery — Fresh bread daily</td><td>Fresh bread, baked this morning</td><td>0</td><td>0</td><td><span class="badge pass">Pass</span></td></tr>
+        <tr><td>2</td><td><code>/pricing</code></td><td>200</td><td>Pricing — Demo Bakery</td><td><em>missing</em></td><td>0</td><td>1</td><td><span class="badge fail">Fail</span></td></tr>
+        <tr><td>3</td><td><code>/contact</code></td><td>200</td><td>Contact — Demo Bakery</td><td>Talk to us</td><td>4</td><td>0</td><td><span class="badge und">Undetermined</span></td></tr>
+      </tbody>
+    </table>
+    <div class="note">Console errors are captured from the browser console during initial page load only. Late errors triggered by user interaction are outside this read-only scope.</div>
+  </div>
+
+  <div class="card">
+    <h2>Findings</h2>
+
+    <div class="finding">
+      <h3><span class="badge fail">Fail</span> /pricing — missing main heading</h3>
+      <div class="path">https://demo-bakery.example/pricing · desktop 1440×900</div>
+      <ul>
+        <li>Expected an <code>&lt;h1&gt;</code>; none was present on load.</li>
+        <li>Console error on load: <code>TypeError: Cannot read properties of undefined (reading 'plan')</code>.</li>
+        <li>Practical impact: screen readers and search engines lose the page's main topic; the script error may block price rendering.</li>
+        <li>Suggested next step (outside this gig): check the pricing component for an undefined <code>plan</code> prop.</li>
+      </ul>
+    </div>
+
+    <div class="finding">
+      <h3><span class="badge und">Undetermined</span> /contact — form present, submit not tested</h3>
+      <div class="path">https://demo-bakery.example/contact · desktop 1440×900</div>
+      <ul>
+        <li>4 visible controls found: Name, Email, Message, Send button.</li>
+        <li>All controls have visible labels; the Send button is enabled.</li>
+        <li>Submission was deliberately not performed (read-only scope), so the form's end-to-end behaviour is marked Undetermined.</li>
+      </ul>
+    </div>
+
+    <div class="finding">
+      <h3><span class="badge pass">Pass</span> / — homepage loads cleanly</h3>
+      <div class="path">https://demo-bakery.example/ · desktop 1440×900</div>
+      <ul>
+        <li>HTTP 200; title and H1 present.</li>
+        <li>No console errors on load.</li>
+        <li>No form controls present on this path.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Evidence (screenshots)</h2>
+    <div class="shots">
+      <div class="shot">screenshot placeholder — / (full page, 1440)</div>
+      <div class="shot">screenshot placeholder — /pricing (console open)</div>
+      <div class="shot">screenshot placeholder — /contact (form area)</div>
+    </div>
+    <div class="note">In a real delivery, labelled PNGs are included in <code>screenshots/</code>. This public sample omits image files.</div>
+  </div>
+
+  <div class="card">
+    <h2>Method &amp; scope</h2>
+    <ul>
+      <li><b>Environment:</b> headless Chromium, fresh session, desktop viewport 1440×900 (mobile 390×844 on Standard/Premium).</li>
+      <li><b>Collected per path:</b> HTTP status, document title, main heading, visible form controls (count + labels), console errors/warnings on load.</li>
+      <li><b>Read-only rules:</b> no login, no credentials, no form input or submission, no site changes.</li>
+      <li><b>Verdicts:</b> Pass = checks ran and passed; Fail = a defined check did not pass; Undetermined = outside read-only scope or blocked.</li>
+      <li><b>Not included:</b> security testing, penetration testing, full accessibility audit, performance/lighthouse scores, bug fixing.</li>
+    </ul>
+    <div class="note">This report covers only what was visible during the check. It is not a guarantee of launch success, ranking, or sales.</div>
+  </div>
+
+  <footer class="wrap">
+    Sample report · fictional site and data · prepared for gig listing purposes
+  </footer>
+</main>
+</body>
+</html>
