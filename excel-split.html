@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Excel 拆表工具 · 免费在线按列拆成多个 CSV | Free Split Excel by Column</title>
+<meta name="description" content="免费在线 Excel/CSV 拆表工具：选一列作为拆分依据，按列值把一张表拆成多个 CSV 文件并打包下载，全程在本机浏览器完成，不上传、不联网。Free online tool to split an Excel/CSV table into multiple CSV files by any column, all in your browser.">
+<meta name="keywords" content="Excel 拆表, 免费在线, 按列拆分, split excel, split csv, Excel merge 拆分">
+<link rel="canonical" href="https://ljm2002cn.github.io/ocl12-pages/excel-split.html">
+<style>
+  :root {
+    --bg: #f7f8fa; --card: #ffffff; --ink: #1f2933; --sub: #52606d;
+    --line: #e1e6ec; --accent: #1b7f5a; --accent-soft: #e6f4ee;
+    --warn: #b45309; --warn-soft: #fdf3e3;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB",
+                 "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+    line-height: 1.7; font-size: 17px; overflow-x: hidden;
+  }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 20px 16px 48px; }
+  header.hero {
+    background: var(--card); border: 1px solid var(--line);
+    border-radius: 14px; padding: 22px 20px; margin-bottom: 14px;
+  }
+  header.hero h1 { margin: 0 0 8px; font-size: 1.4rem; line-height: 1.35; }
+  header.hero p { margin: 0; color: var(--sub); font-size: 0.96rem; }
+  .badge {
+    display: inline-block; background: var(--accent-soft); color: var(--accent);
+    font-size: 0.8rem; font-weight: 600; padding: 3px 10px;
+    border-radius: 999px; margin-bottom: 12px;
+  }
+  nav.tools {
+    display: flex; flex-wrap: wrap; gap: 8px;
+    margin: 0 0 18px; font-size: 0.9rem;
+  }
+  nav.tools a {
+    color: var(--accent); text-decoration: none; background: var(--card);
+    border: 1px solid var(--line); border-radius: 999px; padding: 4px 12px;
+  }
+  nav.tools a[aria-current="page"] { background: var(--accent-soft); border-color: var(--accent); font-weight: 600; }
+  .drop {
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 4px; width: 100%; min-height: 150px; padding: 24px 16px;
+    background: var(--card); border: 2px dashed #bcccdc; border-radius: 14px;
+    text-align: center; cursor: pointer; user-select: none;
+  }
+  .drop:hover, .drop:focus-visible, .drop.over {
+    border-color: var(--accent); background: var(--accent-soft); outline: none;
+  }
+  .drop strong { font-size: 1.05rem; }
+  .drop span { color: var(--sub); font-size: 0.9rem; }
+  .hint {
+    margin: 10px 0 0; color: var(--warn); background: var(--warn-soft);
+    border-radius: 8px; padding: 8px 12px; font-size: 0.9rem;
+  }
+  .card {
+    background: var(--card); border: 1px solid var(--line);
+    border-radius: 14px; padding: 14px 16px; margin-top: 14px;
+  }
+  .card label { font-weight: 600; font-size: 0.95rem; display: block; margin-bottom: 6px; }
+  select {
+    width: 100%; font: inherit; font-size: 0.95rem; padding: 9px 10px;
+    border: 1px solid var(--line); border-radius: 8px; background: #fff;
+    max-width: 100%;
+  }
+  .meta { margin-top: 8px; color: var(--sub); font-size: 0.88rem; }
+  .btn {
+    display: block; width: 100%; max-width: 100%; text-align: center;
+    font: inherit; font-weight: 600; font-size: 1rem; padding: 12px 16px;
+    border-radius: 10px; border: 1px solid transparent; cursor: pointer;
+    text-decoration: none;
+  }
+  .btn-primary { background: var(--accent); color: #fff; margin-top: 14px; }
+  .btn-primary:disabled { background: #c3cfd9; cursor: not-allowed; }
+  .summary {
+    margin-top: 14px; background: var(--accent-soft); border-radius: 10px;
+    padding: 12px 14px; font-size: 0.94rem;
+  }
+  footer { margin-top: 26px; }
+  .btn-ghost {
+    border-color: var(--line); background: var(--card); color: var(--accent);
+  }
+  .note { color: var(--sub); font-size: 0.82rem; text-align: center; margin-top: 14px; }
+  @media (max-width: 420px) {
+    .wrap { padding: 16px 12px 40px; }
+    header.hero h1 { font-size: 1.22rem; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <span class="badge">免费 · 本地运行</span>
+    <h1>Excel 拆表工具 · 免费在线按列拆成多个 CSV<br>Free Split Excel / CSV by Column</h1>
+    <p>选一列作为拆分依据，按列值把一张表拆成多个 CSV，打包成一个 ZIP 下载。全程在你的浏览器里完成，不上传、不联网。Free online tool: split a table into multiple CSV files by any column and download them as one ZIP.</p>
+  </header>
+
+  <nav class="tools" aria-label="免费工具">
+    <a href="excel-tool.html">CSV 合并</a>
+    <a href="csv-dedupe.html">CSV 去重</a>
+    <a href="excel-split.html" aria-current="page">Excel 拆表</a>
+  </nav>
+
+  <main>
+    <div id="drop" class="drop" tabindex="0" role="button" aria-label="选择或拖入 CSV 文件">
+      <strong>把表格（CSV）拖到这里</strong>
+      <span>或点此选择文件（1 个）</span>
+      <input id="file" type="file" accept=".csv,text/csv" hidden>
+    </div>
+
+    <p class="hint">.xlsx 不能直接拖入，请先在 Excel / WPS 里「另存为 CSV」；一个工作簿有多个 Sheet 时，请分别拆。</p>
+
+    <div id="panel" class="card" hidden>
+      <label for="col">按哪一列拆分</label>
+      <select id="col"></select>
+      <div id="meta" class="meta"></div>
+    </div>
+
+    <button id="run" class="btn btn-primary" disabled>拆分并下载 ZIP</button>
+
+    <div id="summary" class="summary" hidden></div>
+  </main>
+
+  <footer>
+    <a class="btn btn-ghost" href="https://afdian.com/item/c5765deaf6af11f199da52540083324c">表格清洗 / 合并 · 爱发电</a>
+    <p class="note">本地处理，不读取、不上传你的文件。输出为一个 ZIP，内含每个列值一个 CSV（带原表头）。</p>
+  </footer>
+
+</div>
+
+<script>
+// === SPLIT-CORE-BEGIN ===
+function parseCsv(text) {
+  text = text.replace(/^\uFEFF/, "");
+  const rows = [];
+  let row = [];
+  let field = "";
+  let i = 0;
+  const n = text.length;
+  while (i < n) {
+    const c = text[i];
+    if (c === '"' && field === "") {
+      i++;
+      while (i < n) {
+        const d = text[i];
+        if (d === '"') {
+          if (text[i + 1] === '"') { field += '"'; i += 2; continue; }
+          i++;
+          break;
+        }
+        field += d;
+        i++;
+      }
+      continue;
+    }
+    if (c === ",") { row.push(field); field = ""; i++; continue; }
+    if (c === "\r") { i++; continue; }
+    if (c === "\n") { row.push(field); rows.push(row); row = []; field = ""; i++; continue; }
+    field += c;
+    i++;
+  }
+  if (field !== "" || row.length) { row.push(field); rows.push(row); }
+  return rows;
+}
+
+function toCsv(rows) {
+  function esc(v) {
+    v = v == null ? "" : String(v);
+    return /[",\r\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v;
+  }
+  return "\uFEFF" + rows.map(r => r.map(esc).join(",")).join("\r\n");
+}
+
+function splitRows(header, dataRows, colIndex) {
+  const groups = new Map();
+  for (const row of dataRows) {
+    const raw = (row[colIndex] == null ? "" : String(row[colIndex])).trim();
+    const key = raw === "" ? "(空值)" : raw;
+    if (!groups.has(key)) groups.set(key, []);
+    groups.get(key).push(row);
+  }
+  return groups;
+}
+
+function safeFileName(s) {
+  return s.replace(/[\\/:*?"<>|\s]+/g, "_").replace(/^_+|_+$/g, "").slice(0, 40) || "group";
+}
+
+function buildCsvFiles(header, groups) {
+  const used = new Set();
+  const files = [];
+  for (const entry of groups) {
+    const base = safeFileName(entry[0]);
+    let name = base + ".csv";
+    let i = 2;
+    while (used.has(name.toLowerCase())) { name = base + "-" + i + ".csv"; i++; }
+    used.add(name.toLowerCase());
+    files.push({ name: name, data: new TextEncoder().encode(toCsv([header].concat(entry[1]))) });
+  }
+  return files;
+}
+
+const CRC_TABLE = (function () {
+  const t = new Uint32Array(256);
+  for (let n = 0; n < 256; n++) {
+    let c = n;
+    for (let k = 0; k < 8; k++) c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1);
+    t[n] = c >>> 0;
+  }
+  return t;
+})();
+
+function crc32(bytes) {
+  let c = 0xFFFFFFFF;
+  for (let i = 0; i < bytes.length; i++) c = CRC_TABLE[(c ^ bytes[i]) & 0xFF] ^ (c >>> 8);
+  return (c ^ 0xFFFFFFFF) >>> 0;
+}
+
+function makeZip(files) {
+  const enc = new TextEncoder();
+  const locales = [];
+  const centrals = [];
+  let offset = 0;
+  const now = new Date();
+  const dosTime = ((now.getHours() << 11) | (now.getMinutes() << 5) | (now.getSeconds() >> 1)) & 0xFFFF;
+  const dosDate = (((now.getFullYear() - 1980) << 9) | ((now.getMonth() + 1) << 5) | now.getDate()) & 0xFFFF;
+
+  for (const f of files) {
+    const nameBytes = enc.encode(f.name);
+    const data = f.data;
+    const crc = crc32(data);
+    const lh = new Uint8Array(30 + nameBytes.length);
+    const lv = new DataView(lh.buffer);
+    lv.setUint32(0, 0x04034b50, true);
+    lv.setUint16(4, 20, true);
+    lv.setUint16(6, 0x0800, true);
+    lv.setUint16(8, 0, true);
+    lv.setUint16(10, dosTime, true);
+    lv.setUint16(12, dosDate, true);
+    lv.setUint32(14, crc, true);
+    lv.setUint32(18, data.length, true);
+    lv.setUint32(22, data.length, true);
+    lv.setUint16(26, nameBytes.length, true);
+    lv.setUint16(28, 0, true);
+    lh.set(nameBytes, 30);
+    locales.push(lh, data);
+
+    const ch = new Uint8Array(46 + nameBytes.length);
+    const cv = new DataView(ch.buffer);
+    cv.setUint32(0, 0x02014b50, true);
+    cv.setUint16(4, 20, true);
+    cv.setUint16(6, 20, true);
+    cv.setUint16(8, 0x0800, true);
+    cv.setUint16(10, 0, true);
+    cv.setUint16(12, dosTime, true);
+    cv.setUint16(14, dosDate, true);
+    cv.setUint32(16, crc, true);
+    cv.setUint32(20, data.length, true);
+    cv.setUint32(24, data.length, true);
+    cv.setUint16(28, nameBytes.length, true);
+    cv.setUint16(30, 0, true);
+    cv.setUint16(32, 0, true);
+    cv.setUint16(34, 0, true);
+    cv.setUint16(36, 0, true);
+    cv.setUint32(38, 0, true);
+    cv.setUint32(42, offset, true);
+    ch.set(nameBytes, 46);
+    centrals.push(ch);
+
+    offset += lh.length + data.length;
+  }
+
+  let cdSize = 0;
+  for (const c of centrals) cdSize += c.length;
+  const eocd = new Uint8Array(22);
+  const ev = new DataView(eocd.buffer);
+  ev.setUint32(0, 0x06054b50, true);
+  ev.setUint16(4, 0, true);
+  ev.setUint16(6, 0, true);
+  ev.setUint16(8, files.length, true);
+  ev.setUint16(10, files.length, true);
+  ev.setUint32(12, cdSize, true);
+  ev.setUint32(16, offset, true);
+  ev.setUint16(20, 0, true);
+
+  const out = new Uint8Array(offset + cdSize + 22);
+  let pos = 0;
+  for (const c of locales) { out.set(c, pos); pos += c.length; }
+  for (const c of centrals) { out.set(c, pos); pos += c.length; }
+  out.set(eocd, pos);
+  return out;
+}
+// === SPLIT-CORE-END ===
+
+(function () {
+  const drop = document.getElementById("drop");
+  const fileInput = document.getElementById("file");
+  const panel = document.getElementById("panel");
+  const colSel = document.getElementById("col");
+  const meta = document.getElementById("meta");
+  const run = document.getElementById("run");
+  const summary = document.getElementById("summary");
+
+  let header = [];
+  let dataRows = [];
+
+  function reset() {
+    header = [];
+    dataRows = [];
+    colSel.innerHTML = "";
+    meta.textContent = "";
+    summary.hidden = true;
+    run.disabled = true;
+    panel.hidden = true;
+  }
+
+  function load(file) {
+    reset();
+    const fr = new FileReader();
+    fr.onload = () => {
+      const rows = parseCsv(String(fr.result));
+      const clean = rows.filter(r => !(r.length === 1 && r[0] === ""));
+      if (!clean.length) { meta.textContent = "文件是空的。"; return; }
+      header = clean[0];
+      dataRows = clean.slice(1);
+      header.forEach((h, idx) => {
+        const opt = document.createElement("option");
+        opt.value = String(idx);
+        opt.textContent = "第 " + (idx + 1) + " 列：" + (h || "(空表头)");
+        colSel.appendChild(opt);
+      });
+      meta.textContent = "读入 " + dataRows.length + " 行、 " + header.length + " 列。选一列作为拆分依据。";
+      panel.hidden = false;
+      run.disabled = dataRows.length === 0;
+    };
+    fr.readAsText(file, "utf-8");
+  }
+
+  function pickFile(files) {
+    if (files && files.length) load(files[0]);
+  }
+
+  drop.addEventListener("click", () => fileInput.click());
+  drop.addEventListener("keydown", e => {
+    if (e.key === "Enter" || e.key === " ") { e.preventDefault(); fileInput.click(); }
+  });
+  drop.addEventListener("dragover", e => { e.preventDefault(); drop.classList.add("over"); });
+  drop.addEventListener("dragleave", () => drop.classList.remove("over"));
+  drop.addEventListener("drop", e => {
+    e.preventDefault();
+    drop.classList.remove("over");
+    pickFile(e.dataTransfer.files);
+  });
+  fileInput.addEventListener("change", () => pickFile(fileInput.files));
+
+  run.addEventListener("click", () => {
+    if (!dataRows.length) return;
+    const colIndex = parseInt(colSel.value, 10);
+    const groups = splitRows(header, dataRows, colIndex);
+    const files = buildCsvFiles(header, groups);
+    const zip = makeZip(files);
+    const blob = new Blob([zip], { type: "application/zip" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "split-" + safeFileName(header[colIndex] || "table") + ".zip";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 2000);
+    let maxGroup = 0;
+    for (const entry of groups) if (entry[1].length > maxGroup) maxGroup = entry[1].length;
+    summary.hidden = false;
+    summary.textContent = "拆分完成：" + dataRows.length + " 行 → " + groups.size +
+      " 个文件（最大一组 " + maxGroup + " 行）。已打包为一个 ZIP 下载。";
+  });
+})();
+</script>
+</body>
+</html>
