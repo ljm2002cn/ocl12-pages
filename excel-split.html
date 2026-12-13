@@ -89,6 +89,19 @@
     .wrap { padding: 16px 12px 40px; }
     header.hero h1 { font-size: 1.22rem; }
   }
+  /* relink: related-tools */
+  nav.relink {
+    display: flex; flex-wrap: wrap; gap: 8px;
+    margin: 22px 0 0; font-size: 0.9rem;
+  }
+  nav.relink::before {
+    content: "相关工具 / Related"; flex: 1 0 100%;
+    font-weight: 600; color: var(--sub, #52606d); font-size: 0.82rem;
+  }
+  nav.relink a {
+    color: var(--accent, #1b7f5a); text-decoration: none; background: var(--card, #fff);
+    border: 1px solid var(--line, #e1e6ec); border-radius: 999px; padding: 4px 12px;
+  }
 </style>
 </head>
 <body>
@@ -125,6 +138,17 @@
 
     <div id="summary" class="summary" hidden></div>
   </main>
+
+
+  <nav class="relink" aria-label="相关工具">
+    <!-- 相关工具：7 页互链，避免自链 -->
+    <a href="excel-tool.html">CSV 合并</a>
+    <a href="csv-dedupe.html">CSV 去重</a>
+    <a href="excel-checklist.html">合并前自查清单</a>
+    <a href="merge-excel-tables.html">教程：多表合并成一个</a>
+    <a href="csv-dedupe-guide.html">教程：CSV 去重怎么去</a>
+    <a href="vlookup-merge-tables.html">教程：VLOOKUP 合并多表</a>
+  </nav>
 
   <footer>
     <a class="btn btn-ghost" href="https://afdian.com/item/c5765deaf6af11f199da52540083324c">表格清洗 / 合并 · 爱发电</a>
