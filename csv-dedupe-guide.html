@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CSV 去重怎么去：先定判重口径，再动手（含免费在线工具）</title>
+<meta name="description" content="CSV 去重的正确顺序：先决定按整行还是按主键判重，备份原文件，再用 Excel 删除重复值或免费在线工具去重。附前导零、空格、大小写等 5 个坑。">
+<meta name="keywords" content="CSV 去重怎么去, CSV 去重, 删除重复行, dedupe csv, Excel 去重">
+<link rel="canonical" href="https://ljm2002cn.github.io/ocl12-pages/csv-dedupe-guide.html">
+<style>
+  :root { --bg:#f7f8fa; --card:#fff; --ink:#1f2933; --sub:#52606d; --line:#e1e6ec; --accent:#1b7f5a; --soft:#e6f4ee; --warn:#b45309; --warn-soft:#fdf3e3; }
+  * { box-sizing:border-box; }
+  html { -webkit-text-size-adjust:100%; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif; line-height:1.85; font-size:17px; }
+  .wrap { max-width:720px; margin:0 auto; padding:20px 16px 48px; }
+  header { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:22px 20px; margin-bottom:16px; }
+  header h1 { margin:0 0 10px; font-size:1.45rem; line-height:1.4; }
+  header p { margin:0; color:var(--sub); font-size:0.97rem; }
+  .badge { display:inline-block; background:var(--soft); color:var(--accent); font-size:0.78rem; font-weight:600; padding:3px 10px; border-radius:999px; margin-bottom:10px; }
+  .cta { display:block; background:var(--accent); color:#fff; text-decoration:none; text-align:center; font-weight:600; padding:12px 16px; border-radius:10px; margin:14px 0 18px; }
+  .cta small { display:block; font-weight:400; font-size:0.82rem; opacity:0.9; margin-top:2px; }
+  article { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:20px 20px 8px; }
+  h2 { font-size:1.12rem; margin:26px 0 8px; }
+  p { margin:0 0 12px; }
+  ol, ul { margin:0 0 14px; padding-left:22px; }
+  li { margin-bottom:6px; }
+  .tip { background:var(--warn-soft); color:var(--warn); border-radius:8px; padding:8px 12px; font-size:0.9rem; margin:0 0 12px; }
+  .prev { display:flex; flex-wrap:wrap; gap:8px; margin:20px 0 0; font-size:0.9rem; }
+  .prev a { color:var(--accent); background:var(--bg); border:1px solid var(--line); border-radius:999px; padding:4px 12px; text-decoration:none; }
+  .author { color:var(--sub); font-size:0.85rem; margin-top:18px; }
+  footer { margin-top:24px; text-align:center; font-size:0.9rem; }
+  footer a { color:var(--accent); }
+  @media (max-width:420px) { .wrap { padding:16px 12px 40px; } header h1 { font-size:1.24rem; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <span class="badge">免费教程 · 3 分钟能照做</span>
+    <h1>CSV 去重怎么去：先定判重口径，再动手</h1>
+    <p>从系统多次导出、几个人分别录入的表，最容易长出重复行。先想清楚「什么算重复」，再删，能避免把不同的两行误当成一行。</p>
+  </header>
+
+  <a class="cta" href="excel-tool.html">免费在线工具：合并 CSV、整行去重<small>浏览器本地处理，不上传；也可去「CSV 去重」工具按指定列判重</small></a>
+
+  <article>
+    <h2>问题：重复行从哪来</h2>
+    <p>重复通常有三种来源：同一张表被导出两次后追加到一起；多人维护同一份名单、各自补了同一行；系统迁移时新旧数据叠加。直接按「看起来一样」删很容易误删——两行可能只差一个空格、一个全角符号，或一个隐藏的导出时间列。</p>
+    <p>判重口径举个具体例子：订单表里同一订单号出现两次，但金额和日期不同。按整行判重会保留两条，按订单号判重只留第一条。哪一种对，取决于你后面还要不要用那两条的差异字段——先想清楚，再删。</p>
+
+    <h2>步骤</h2>
+    <ol>
+      <li><strong>先定判重口径。</strong>整行所有列完全一致才算重复，还是只要订单号、手机号、身份证号等主键相同就算重复？口径不同，结果完全不同。</li>
+      <li><strong>备份原文件。</strong>复制一份原始 CSV 留底，后面所有操作只改副本。</li>
+      <li><strong>用 Excel 自带功能。</strong>选中数据区 →「数据」→「删除重复值」，勾选参与判重的列；适用于小数据量和单表。</li>
+      <li><strong>用在线工具。</strong>打开「CSV 去重」工具，拖入 CSV，选「整行」或某一列作判重键，点去重并下载。工具保留每组的第一次出现，并显示读入、删除、输出行数。</li>
+      <li><strong>三个数对账。</strong>读入行数 − 删除行数 = 输出行数。对不上就说明有空行或解析问题，回查一遍。</li>
+    </ol>
+
+    <h2>常见坑</h2>
+    <ul>
+      <li><strong>前导零被吞。</strong>Excel 打开 00123 会变成 123，去重时和另一条 123 撞成同一条。判重前把编号列设为文本。</li>
+      <li><strong>空格与全角符号。</strong>「张三 」和「张三」、全角逗号和半角逗号，肉眼一样，实际不同。去空格、统一全半角后再比。</li>
+      <li><strong>大小写差异。</strong>ABC@x.com 与 abc@x.com 是否算重复，要事先说清楚。</li>
+      <li><strong>整行判重遇到列顺序不同。</strong>手工粘贴的表列顺序一变，整行比较就失效；按表头对齐再合并，或改用主键判重。</li>
+      <li><strong>先删后查。</strong>没有备份就删，删错了无法回滚。先备份，再决定保留第一次还是最后一次出现。</li>
+      <li><strong>文本里的换行。</strong>地址或备注含换行时，按标准 CSV 规则会用引号包住整个字段；双击 CSV 让 Excel 直接打开再另存，可能把换行弄乱，先备份再对比。</li>
+      <li><strong>去重后自检。</strong>按主键判重的话，对输出去重后主键应唯一；再跑一次工具，删除数应为 0，这是最省事的自检。</li>
+    </ul>
+
+    <div class="prev">
+      <a href="merge-excel-tables.html">相关：Excel 多个表格合并成一个</a>
+      <a href="vlookup-merge-tables.html">相关：VLOOKUP 合并多表</a>
+    </div>
+
+    <p class="author">更新于 2026-12-13。文中方法适用于 Excel 与 WPS；在线工具为纯前端页面，不读取、不上传你的文件。</p>
+  </article>
+
+  <footer>
+    需要人工帮你清洗、对账或做成汇总表？<a href="https://afdian.com/item/c5765deaf6af11f199da52540083324c">爱发电 · 表格清洗合并</a>
+  </footer>
+
+</div>
+</body>
+</html>
