@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Excel 拆表/合并前 8 条自查清单（免费）</title>
+<meta name="description" content="动手拆表或合并之前先花 3 分钟自查这 8 条，能避开大部分返工。纯免费清单，不含广告和价格。">
+<style>
+  :root {
+    --bg: #f7f8fa;
+    --card: #ffffff;
+    --ink: #1f2933;
+    --sub: #52606d;
+    --line: #e1e6ec;
+    --accent: #1b7f5a;
+    --accent-soft: #e6f4ee;
+    --warn: #b45309;
+    --warn-soft: #fdf3e3;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB",
+                 "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+    line-height: 1.7;
+    font-size: 17px;
+  }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 20px 16px 48px; }
+  header.hero {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 22px 20px;
+    margin-bottom: 18px;
+  }
+  header.hero h1 {
+    margin: 0 0 8px;
+    font-size: 1.45rem;
+    line-height: 1.35;
+  }
+  header.hero p { margin: 0; color: var(--sub); font-size: 0.98rem; }
+  .badge {
+    display: inline-block;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-size: 0.8rem;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 999px;
+    margin-bottom: 12px;
+  }
+  ol.steps { list-style: none; margin: 0; padding: 0; counter-reset: step; }
+  ol.steps > li {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 16px 18px 14px 60px;
+    margin-bottom: 12px;
+    position: relative;
+    counter-increment: step;
+  }
+  ol.steps > li::before {
+    content: counter(step);
+    position: absolute;
+    left: 16px;
+    top: 16px;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: #fff;
+    font-weight: 700;
+    font-size: 0.95rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  ol.steps h2 {
+    margin: 0 0 4px;
+    font-size: 1.05rem;
+    line-height: 1.45;
+  }
+  ol.steps p { margin: 0; color: var(--sub); font-size: 0.95rem; }
+  .why {
+    margin-top: 8px;
+    background: var(--warn-soft);
+    color: var(--warn);
+    font-size: 0.88rem;
+    border-radius: 8px;
+    padding: 6px 10px;
+  }
+  .cta {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 20px;
+    margin-top: 22px;
+  }
+  .cta h2 { margin: 0 0 6px; font-size: 1.1rem; }
+  .cta p { margin: 0 0 16px; color: var(--sub); font-size: 0.95rem; }
+  .btns { display: flex; flex-wrap: wrap; gap: 10px; }
+  .btn {
+    display: inline-block;
+    flex: 1 1 200px;
+    text-align: center;
+    text-decoration: none;
+    font-weight: 600;
+    border-radius: 10px;
+    padding: 13px 16px;
+    font-size: 1rem;
+  }
+  .btn-primary { background: var(--accent); color: #fff; }
+  .btn-secondary {
+    background: #fff;
+    color: var(--accent);
+    border: 1.5px solid var(--accent);
+  }
+  footer {
+    margin-top: 26px;
+    color: var(--sub);
+    font-size: 0.85rem;
+    text-align: center;
+  }
+  footer a { color: var(--sub); }
+  @media (max-width: 420px) {
+    body { font-size: 16px; }
+    header.hero h1 { font-size: 1.28rem; }
+    .btn { flex-basis: 100%; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <span class="badge">免费 · 3 分钟自查</span>
+    <h1>Excel 拆表 / 合并前 8 条自查清单</h1>
+    <p>动手拆表或合并之前，先花 3 分钟把这 8 条过一遍。大部分返工都出在这几处，先查一遍比事后找补省事得多。</p>
+  </header>
+
+  <ol class="steps">
+    <li>
+      <h2>先备份原始文件</h2>
+      <p>拆表或合并前另存一份原始文件，全程只在副本上操作。原始文件一旦被覆盖，很多问题就无法回头核对。</p>
+    </li>
+    <li>
+      <h2>确认每列一行，没有合并单元格</h2>
+      <p>合并单元格会让排序、筛选和合并全部出错。先取消所有合并单元格，把顶格的值补回每一行。</p>
+      <div class="why">合并单元格是拆表/合并最常见的返工来源。</div>
+    </li>
+    <li>
+      <h2>检查表头是否只有一行、且没有重复列</h2>
+      <p>多行表头、空行表头、同一表名下有两列（如“金额”出现两次）都会让合并找不到对应的列。先把表头统一成一行、列名唯一。</p>
+    </li>
+    <li>
+      <h2>确认用来合并/关联的那一列是唯一且干净的</h2>
+      <p>订单号、编码、手机号这类关联键，要检查有没有前后空格、有没有重复、有没有空值。关联键不唯一，合并结果就会成倍膨胀。</p>
+    </li>
+    <li>
+      <h2>把“数字存成文本”的列改成数字</h2>
+      <p>带 $、逗号、空格或绿三角的金额/数量，实际是文本。先清洗成数字，再做求和或比对，否则合计永远对不上。</p>
+      <div class="why">文本型数字会让合计、比对、透视全部静默出错。</div>
+    </li>
+    <li>
+      <h2>统一日期格式再比对</h2>
+      <p>同一天可能出现 2026-01-05、1/5/2026、Jan 5 等多种写法。先统一成一种格式，按日期筛选或关联才不会漏数。</p>
+    </li>
+    <li>
+      <h2>去重前先确认“重复”的判定标准</h2>
+      <p>整行完全一样才算重复，还是同一订单号就算重复？先定规则再动手，避免把有效的多条明细误删成一条。</p>
+    </li>
+    <li>
+      <h2>空值先想好怎么处理</h2>
+      <p>空单元格是保留空白、标出来、还是按某条规则补？动手前先把规则写下来，不要合并完再凭感觉填。</p>
+      <div class="why">随手填的空值，事后很难分清是原始数据还是补的值。</div>
+    </li>
+  </ol>
+
+  <section class="cta">
+    <h2>自查完还是嫌麻烦？</h2>
+    <p>清单帮你自己动手。如果表格量大、多表要合并或对账，也可以直接找人做：按份交付清洗后的文件 + 变更日志 + 质检汇总。</p>
+    <div class="btns">
+      <a class="btn btn-primary" href="https://afdian.com/item/c5765deaf6af11f199da52540083324c" target="_blank" rel="noopener">表格清洗 / 合并 · 爱发电</a>
+      <a class="btn btn-secondary" href="https://ljm2002cn.github.io/releaseproof/" target="_blank" rel="noopener">网页上线前只读体检</a>
+    </div>
+  </section>
+
+  <footer>
+    本页为免费自查清单，不含广告与价格承诺。样例与说明均为虚构/去标识数据。
+  </footer>
+
+</div>
+</body>
+</html>
