@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Excel 多个表格合并成一个：不串列、不漏行的做法（含免费工具）</title>
+<meta name="description" content="多个 Excel 表格合并成一个的完整做法：先统一表头、清理合并单元格、另存 CSV，再用免费在线工具一次合并、去重、跳过空行。附 5 个最常见坑。">
+<meta name="keywords" content="Excel 多个表格合并成一个, 合并表格, 合并 CSV, Excel 合并, merge csv">
+<link rel="canonical" href="https://ljm2002cn.github.io/ocl12-pages/merge-excel-tables.html">
+<style>
+  :root { --bg:#f7f8fa; --card:#fff; --ink:#1f2933; --sub:#52606d; --line:#e1e6ec; --accent:#1b7f5a; --soft:#e6f4ee; --warn:#b45309; --warn-soft:#fdf3e3; }
+  * { box-sizing:border-box; }
+  html { -webkit-text-size-adjust:100%; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif; line-height:1.85; font-size:17px; }
+  .wrap { max-width:720px; margin:0 auto; padding:20px 16px 48px; }
+  header { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:22px 20px; margin-bottom:16px; }
+  header h1 { margin:0 0 10px; font-size:1.45rem; line-height:1.4; }
+  header p { margin:0; color:var(--sub); font-size:0.97rem; }
+  .badge { display:inline-block; background:var(--soft); color:var(--accent); font-size:0.78rem; font-weight:600; padding:3px 10px; border-radius:999px; margin-bottom:10px; }
+  .cta { display:block; background:var(--accent); color:#fff; text-decoration:none; text-align:center; font-weight:600; padding:12px 16px; border-radius:10px; margin:14px 0 18px; }
+  .cta small { display:block; font-weight:400; font-size:0.82rem; opacity:0.9; margin-top:2px; }
+  article { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:20px 20px 8px; }
+  h2 { font-size:1.12rem; margin:26px 0 8px; }
+  h3 { font-size:1rem; margin:18px 0 6px; }
+  p { margin:0 0 12px; }
+  ol, ul { margin:0 0 14px; padding-left:22px; }
+  li { margin-bottom:6px; }
+  .tip { background:var(--warn-soft); color:var(--warn); border-radius:8px; padding:8px 12px; font-size:0.9rem; margin:0 0 12px; }
+  .prev { display:flex; flex-wrap:wrap; gap:8px; margin:20px 0 0; font-size:0.9rem; }
+  .prev a { color:var(--accent); background:var(--bg); border:1px solid var(--line); border-radius:999px; padding:4px 12px; text-decoration:none; }
+  .author { color:var(--sub); font-size:0.85rem; margin-top:18px; }
+  footer { margin-top:24px; text-align:center; font-size:0.9rem; }
+  footer a { color:var(--accent); }
+  @media (max-width:420px) { .wrap { padding:16px 12px 40px; } header h1 { font-size:1.24rem; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <span class="badge">免费教程 · 5 分钟能照做</span>
+    <h1>Excel 多个表格合并成一个：不串列、不漏行的做法</h1>
+    <p>多个月份、多个门店或多个系统导出的表合成一张主表，手动复制粘贴最慢也最容易错。下面这套做法把出错点提前掐掉。</p>
+  </header>
+
+  <a class="cta" href="excel-tool.html">直接用免费在线工具合并 CSV<small>拖入 2 个以上 CSV，浏览器本地合并、去重、跳过空行，不上传文件</small></a>
+
+  <article>
+    <h2>问题：为什么复制粘贴会出错</h2>
+    <p>合并出错通常不是手慢，而是源表本身不整齐：表头顺序不一致，数据就会串到别的列；合并单元格让排序和筛选失效；金额带着 ¥ 或千分位逗号，粘过去就成了文本，汇总全是零；空行混在中间，行数怎么数都对不上。先按下面的顺序处理源表，再谈合并。</p>
+    <p>先分清两种需求：把多个月份的表摞在一起，行变多、列不变，这是按行合并；给一张主表补上另一张表的字段，行数不变、列变多，那是 VLOOKUP 的活。两条路先分清，能省一半返工。表头不一致时也不要按列的位置硬拼：A 表第 3 列是金额，B 表第 3 列可能是日期，硬拼就是串列。</p>
+
+    <h2>步骤</h2>
+    <ol>
+      <li><strong>统一表头。</strong>逐表核对列名，把「姓名 / 客户名 / 客户名称」统一成同一个词；删掉多余的空列和小计行。表头不一致时，请选择取并集的方式合并，不要按位置硬拼。</li>
+      <li><strong>清理格式。</strong>取消所有合并单元格，只保留一行表头，整行删掉空行。合并单元格是合并后错位的第一来源。</li>
+      <li><strong>另存为 CSV。</strong>在 Excel / WPS 里选「另存为 → CSV UTF-8」。一个工作簿里有多个 Sheet 时，每个 Sheet 单独另存一份，工具才能分别读入。</li>
+      <li><strong>用工具合并。</strong>把 2 个以上 CSV 拖进上面的在线工具，它会按表头对齐、跳过空行、整行去掉完全重复的数据，然后下载一张主表。全程在浏览器本地完成。</li>
+      <li><strong>回查。</strong>确认输出列数等于表头并集，抽查两三行原始数据，核对有没有串列或漏行。</li>
+    </ol>
+
+    <h2>常见坑</h2>
+    <ul>
+      <li><strong>表头多了空格或全角半角不一致</strong>，会被当成两列。合并前先批量替换空格。</li>
+      <li><strong>前导零丢失。</strong>编号 00123 存成 CSV 时容易变成 123，另存前把该列设为文本，或让工具读入后再补零。</li>
+      <li><strong>金额是文本。</strong>带 ￥、$ 或千分位逗号的金额不能直接求和，先去掉符号再转数值。</li>
+      <li><strong>编码不一致。</strong>有的系统导出 GBK，出现乱码；统一另存为 UTF-8。</li>
+      <li><strong>合并后直接删重。</strong>先去重还是先备份？先备份。判重口径没定清楚就删，容易误删。</li>
+      <li><strong>行数对不上。</strong>输出行数应等于各表数据行数之和，减去跳过的空行和完全重复行；对不上就回源表查空行和重复。</li>
+    </ul>
+
+    <div class="prev">
+      <a href="csv-dedupe-guide.html">相关：CSV 去重怎么去</a>
+      <a href="vlookup-merge-tables.html">相关：VLOOKUP 合并多表</a>
+    </div>
+
+    <p class="author">更新于 2026-12-13。文中方法适用于 Excel 与 WPS；工具为纯前端页面，不读取、不上传你的文件。</p>
+  </article>
+
+  <footer>
+    需要人工帮你清洗、对账或做成汇总表？<a href="https://afdian.com/item/c5765deaf6af11f199da52540083324c">爱发电 · 表格清洗合并</a>
+  </footer>
+
+</div>
+</body>
+</html>
