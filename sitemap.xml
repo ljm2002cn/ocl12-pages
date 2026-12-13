@@ -19,9 +19,27 @@
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://ljm2002cn.github.io/ocl12-pages/excel-checklist.html</loc>
+    <loc>https://ljm2002cn.github.io/ocl12-pages/merge-excel-tables.html</loc>
     <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://ljm2002cn.github.io/ocl12-pages/csv-dedupe-guide.html</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://ljm2002cn.github.io/ocl12-pages/vlookup-merge-tables.html</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://ljm2002cn.github.io/ocl12-pages/excel-checklist.html</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
   </url>
 </urlset>
