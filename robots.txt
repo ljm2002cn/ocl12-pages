@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ljm2002cn.github.io/ocl12-pages/sitemap.xml
