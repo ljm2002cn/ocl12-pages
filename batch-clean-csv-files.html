@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Batch Clean CSV Files: 4 Things That Break a Hand Cleanup (With a Real Before/After Sample)</title>
+<meta name="description" content="Why batch cleaning CSV files goes wrong: text numbers like &quot;$1,200.50&quot;, ambiguous dates like 05/02/2026, duplicates by order ID, and blank cells that get silently filled. The order to fix them, a free real before/after sample, and a Python tool that does it offline.">
+<meta name="keywords" content="batch clean csv files, clean multiple csv files, csv cleanup, csv dedupe, csv before after sample">
+<link rel="canonical" href="https://ljm2002cn.github.io/ocl12-pages/batch-clean-csv-files.html">
+<style>
+  :root { --bg:#f7f8fa; --card:#fff; --ink:#1f2933; --sub:#52606d; --line:#e1e6ec; --accent:#1b7f5a; --soft:#e6f4ee; --warn:#b45309; --warn-soft:#fdf3e3; }
+  * { box-sizing:border-box; }
+  html { -webkit-text-size-adjust:100%; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; line-height:1.75; font-size:17px; }
+  .wrap { max-width:760px; margin:0 auto; padding:20px 16px 48px; }
+  header { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:22px 20px; margin-bottom:16px; }
+  header h1 { margin:0 0 10px; font-size:1.5rem; line-height:1.35; }
+  header p { margin:0; color:var(--sub); font-size:0.97rem; }
+  .badge { display:inline-block; background:var(--soft); color:var(--accent); font-size:0.78rem; font-weight:600; padding:3px 10px; border-radius:999px; margin-bottom:10px; }
+  .answer { background:var(--soft); border:1px solid #cfe8dc; border-radius:12px; padding:14px 16px; margin:0 0 18px; font-size:0.97rem; }
+  .answer strong { color:var(--accent); }
+  article { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:20px 20px 8px; }
+  h2 { font-size:1.12rem; margin:24px 0 8px; }
+  p { margin:0 0 12px; }
+  ol, ul { margin:0 0 14px; padding-left:22px; }
+  li { margin-bottom:8px; }
+  code { background:#f0f4f8; border-radius:5px; padding:1px 6px; font-size:0.9em; }
+  .tip { background:var(--warn-soft); color:var(--warn); border-radius:8px; padding:8px 12px; font-size:0.9rem; margin:0 0 12px; }
+  .ctas { display:grid; grid-template-columns:1fr; gap:12px; margin:22px 0 6px; }
+  @media (min-width:640px){ .ctas { grid-template-columns:1fr 1fr; } }
+  a.cta { display:block; border:1px solid var(--line); border-radius:12px; padding:14px 16px; text-decoration:none; color:var(--ink); background:#fbfcfd; transition:border-color .15s, box-shadow .15s; }
+  a.cta:hover { border-color:var(--accent); box-shadow:0 2px 10px rgba(27,127,90,.10); }
+  a.cta .t { font-weight:700; }
+  a.cta .d { color:var(--sub); font-size:0.87rem; margin-top:4px; }
+  a.cta .go { color:var(--accent); font-size:0.87rem; font-weight:600; margin-top:8px; }
+  .faq details { border-top:1px solid var(--line); padding:10px 0; }
+  .faq summary { cursor:pointer; font-weight:600; }
+  .faq details p { margin:8px 0 0; color:var(--sub); }
+  .author { color:var(--sub); font-size:0.85rem; margin-top:18px; }
+  nav.relink { display:flex; flex-wrap:wrap; gap:8px; margin:22px 0 0; font-size:0.9rem; }
+  nav.relink::before { content:"Related tools"; flex:1 0 100%; font-weight:600; color:var(--sub); font-size:0.82rem; }
+  nav.relink a { color:var(--accent); text-decoration:none; background:var(--card); border:1px solid var(--line); border-radius:999px; padding:4px 12px; }
+  footer { margin-top:24px; text-align:center; font-size:0.86rem; color:var(--sub); }
+  @media (max-width:420px) { .wrap { padding:16px 12px 40px; } header h1 { font-size:1.26rem; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <span class="badge">Guide · real sample, no sign-up</span>
+    <h1>Batch Clean CSV Files: the 4 problems that break a hand cleanup</h1>
+    <p>Merging and cleaning a stack of CSV exports by hand fails for the same four reasons every time. This page names them, shows the order that works, and points to a free download that is a real input file plus the real cleaned output it produced.</p>
+  </header>
+
+  <div class="answer">
+    <strong>Direct answer:</strong> clean in a fixed order — normalize text and numbers first, settle the date format second, decide the duplicate rule third, and flag blank cells last instead of filling them. Doing it out of order is how <code>$1,200.50</code> stays text, duplicates survive a dedupe, and a guessed date quietly changes the month.
+  </div>
+
+  <article>
+    <h2>The four things that break a batch cleanup</h2>
+    <ol>
+      <li><strong>Text that should be numbers.</strong> <code>"$1,200.50"</code>, <code> 8999 </code>, <code>1 200,50</code> — all look like money to you, all are strings to a spreadsheet. Any total built on them is zero or wrong.</li>
+      <li><strong>Ambiguous dates.</strong> <code>05/02/2026</code> is 2 May or 5 February depending on who exported it. A tool that guesses silently corrupts rows; the safe move is to leave the value exactly as written and list it for a human.</li>
+      <li><strong>Duplicates by a key, not by row.</strong> The same order exported twice can differ in one cell (a status update, a timestamp), so whole-row dedupe keeps both. You need to choose the key — usually an order ID — and say which copy wins.</li>
+      <li><strong>Blank cells.</strong> Filling blanks with 0 or with the previous row's value creates data that never existed. The honest output flags them in a QC column and lets you decide.</li>
+    </ol>
+
+    <h2>The order that works</h2>
+    <ol>
+      <li>Read every file with the same header handling; unite column names instead of trusting column positions.</li>
+      <li>Trim padding, strip currency symbols and thousand separators, convert numeric-looking text to real numbers.</li>
+      <li>Normalize only the dates you can parse; leave ambiguous ones untouched and record them.</li>
+      <li>Dedupe by the key you chose, keeping first (make file order explicit by prefixing <code>01-</code>, <code>02-</code>).</li>
+      <li>Flag blanks in an extra QC column; never fill them silently.</li>
+      <li>Write a change log with counts per step, so the result can be checked without re-reading every row.</li>
+    </ol>
+
+    <h2>See it before you trust it</h2>
+    <p>The free sample is not a mock-up: one real (fictional-data) input CSV with the usual problems — a duplicated order, a <code>"$1,200.50"</code> amount, padded cells, an ambiguous date, a blank amount — and the exact output the shipped tool produced from it, plus the step-by-step change log. Open the two files side by side and check every change yourself. No sign-up, no card.</p>
+
+    <div class="ctas">
+      <a class="cta" href="https://liujimmy4.gumroad.com/l/free-csv-sample">
+        <div class="t">Free: real before/after sample ($0)</div>
+        <div class="d">The real dirty CSV and the real cleaned output — inspect the difference yourself.</div>
+        <div class="go">Download the sample →</div>
+      </a>
+      <a class="cta" href="https://liujimmy4.gumroad.com/l/python-csv-batch-cleanup">
+        <div class="t">CSV Batch Cleanup tool — $29</div>
+        <div class="d">Python 3.8+, standard library only. Double-click launchers for Windows and macOS; runs offline; originals are only read; writes merged CSV, change log, exceptions and a run summary.</div>
+        <div class="go">View on Gumroad →</div>
+      </a>
+    </div>
+
+    <section class="faq">
+      <h2>Frequently asked questions</h2>
+      <details><summary>Can I clean several CSV files at once?</summary>
+        <p>The tool reads every CSV in a folder in one run, aligns columns by header name, dedupes and writes a single merged table plus a change log. That is what "batch" means here — one folder, one run.</p></details>
+      <details><summary>Does it need internet or an account?</summary>
+        <p>No. It runs on your own computer with the Python standard library; the only requirement is Python 3.8 or newer, installed once.</p></details>
+      <details><summary>What happens to ambiguous dates?</summary>
+        <p>Nothing is guessed. Values like <code>05/02/2026</code> are left exactly as written and listed in the exceptions file; you can set <code>date_order</code> to <code>dmy</code> or <code>mdy</code> once you know the source format.</p></details>
+      <details><summary>Are blank cells filled in?</summary>
+        <p>No. Blanks are flagged in a QC column with the column names, so you can decide — the tool never invents values.</p></details>
+      <details><summary>Will it modify my original files?</summary>
+        <p>No. The originals in the inbox folder are only ever read.</p></details>
+    </section>
+
+    <p class="author">Methods apply to CSV exports from Excel, WPS, Sheets and most SaaS admin panels. The sample data is fictional.</p>
+  </article>
+
+  <nav class="relink" aria-label="Related tools">
+    <a href="excel-tool.html">Free: merge CSV in your browser</a>
+    <a href="csv-dedupe.html">Free: CSV dedupe</a>
+    <a href="google-sheets-daily-email-report.html">Guide: Sheets daily email report</a>
+  </nav>
+
+  <footer>Free tools run in your browser; the paid tool runs on your computer. Nothing is uploaded to us.</footer>
+</div>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {"@type": "Question", "name": "Can I clean several CSV files at once?",
+     "acceptedAnswer": {"@type": "Answer", "text": "The tool reads every CSV in a folder in one run, aligns columns by header name, dedupes and writes a single merged table plus a change log."}},
+    {"@type": "Question", "name": "Does it need internet or an account?",
+     "acceptedAnswer": {"@type": "Answer", "text": "No. It runs on your own computer with the Python standard library; the only requirement is Python 3.8 or newer, installed once."}},
+    {"@type": "Question", "name": "What happens to ambiguous dates?",
+     "acceptedAnswer": {"@type": "Answer", "text": "Nothing is guessed. Values like 05/02/2026 are left exactly as written and listed in the exceptions file; date_order can be set to dmy or mdy once the source format is known."}},
+    {"@type": "Question", "name": "Are blank cells filled in?",
+     "acceptedAnswer": {"@type": "Answer", "text": "No. Blanks are flagged in a QC column with the column names, so you can decide; the tool never invents values."}},
+    {"@type": "Question", "name": "Will it modify my original files?",
+     "acceptedAnswer": {"@type": "Answer", "text": "No. The originals in the inbox folder are only ever read."}}
+  ]
+}
+</script>
+</body>
+</html>

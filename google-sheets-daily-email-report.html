@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Google Sheets Daily Email Report: Set It Up Once (Apps Script, No Add-On)</title>
+<meta name="description" content="How to get a daily email report from a Google Sheet without rebuilding a pivot table every morning: an Apps Script that dedupes by a key, writes a Summary tab and emails an HTML digest on a schedule. Includes a free real-email preview and honest limits.">
+<meta name="keywords" content="google sheets daily email report, google sheets email digest, apps script email report, google sheets summary tab">
+<link rel="canonical" href="https://ljm2002cn.github.io/ocl12-pages/google-sheets-daily-email-report.html">
+<style>
+  :root { --bg:#f7f8fa; --card:#fff; --ink:#1f2933; --sub:#52606d; --line:#e1e6ec; --accent:#1b7f5a; --soft:#e6f4ee; --warn:#b45309; --warn-soft:#fdf3e3; }
+  * { box-sizing:border-box; }
+  html { -webkit-text-size-adjust:100%; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; line-height:1.75; font-size:17px; }
+  .wrap { max-width:760px; margin:0 auto; padding:20px 16px 48px; }
+  header { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:22px 20px; margin-bottom:16px; }
+  header h1 { margin:0 0 10px; font-size:1.5rem; line-height:1.35; }
+  header p { margin:0; color:var(--sub); font-size:0.97rem; }
+  .badge { display:inline-block; background:var(--soft); color:var(--accent); font-size:0.78rem; font-weight:600; padding:3px 10px; border-radius:999px; margin-bottom:10px; }
+  .answer { background:var(--soft); border:1px solid #cfe8dc; border-radius:12px; padding:14px 16px; margin:0 0 18px; font-size:0.97rem; }
+  .answer strong { color:var(--accent); }
+  article { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:20px 20px 8px; }
+  h2 { font-size:1.12rem; margin:24px 0 8px; }
+  p { margin:0 0 12px; }
+  ol, ul { margin:0 0 14px; padding-left:22px; }
+  li { margin-bottom:8px; }
+  code { background:#f0f4f8; border-radius:5px; padding:1px 6px; font-size:0.9em; }
+  .tip { background:var(--warn-soft); color:var(--warn); border-radius:8px; padding:8px 12px; font-size:0.9rem; margin:0 0 12px; }
+  .ctas { display:grid; grid-template-columns:1fr; gap:12px; margin:22px 0 6px; }
+  @media (min-width:640px){ .ctas { grid-template-columns:1fr 1fr; } }
+  a.cta { display:block; border:1px solid var(--line); border-radius:12px; padding:14px 16px; text-decoration:none; color:var(--ink); background:#fbfcfd; transition:border-color .15s, box-shadow .15s; }
+  a.cta:hover { border-color:var(--accent); box-shadow:0 2px 10px rgba(27,127,90,.10); }
+  a.cta .t { font-weight:700; }
+  a.cta .d { color:var(--sub); font-size:0.87rem; margin-top:4px; }
+  a.cta .go { color:var(--accent); font-size:0.87rem; font-weight:600; margin-top:8px; }
+  .faq details { border-top:1px solid var(--line); padding:10px 0; }
+  .faq summary { cursor:pointer; font-weight:600; }
+  .faq details p { margin:8px 0 0; color:var(--sub); }
+  .author { color:var(--sub); font-size:0.85rem; margin-top:18px; }
+  nav.relink { display:flex; flex-wrap:wrap; gap:8px; margin:22px 0 0; font-size:0.9rem; }
+  nav.relink::before { content:"Related tools"; flex:1 0 100%; font-weight:600; color:var(--sub); font-size:0.82rem; }
+  nav.relink a { color:var(--accent); text-decoration:none; background:var(--card); border:1px solid var(--line); border-radius:999px; padding:4px 12px; }
+  footer { margin-top:24px; text-align:center; font-size:0.86rem; color:var(--sub); }
+  @media (max-width:420px) { .wrap { padding:16px 12px 40px; } header h1 { font-size:1.26rem; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <span class="badge">Guide · 5-minute setup, plain Apps Script</span>
+    <h1>Google Sheets Daily Email Report: set it up once, get it every morning</h1>
+    <p>If you rebuild a pivot table or copy numbers into an email every morning, the numbers are already in the sheet — they just need to leave it on a schedule. This page covers the setup, the three ways it breaks, and a free look at the real email it sends.</p>
+  </header>
+
+  <div class="answer">
+    <strong>Direct answer:</strong> a Google Apps Script bound to your sheet can dedupe rows by a key you choose, write a <code>Summary</code> tab, and email an HTML digest through <code>MailApp</code> on a time-driven trigger. No add-on, no subscription, no third-party service — and your raw tab is never modified.
+  </div>
+
+  <article>
+    <h2>What "daily" actually means</h2>
+    <p>Google's trigger fires the script once a day at the hour you pick. It is not a guarantee of a report every single morning forever: if Google has an outage, you revoke access, or you exhaust your MailApp quota, nothing is sent. The fix is not a retry loop — it is to re-run the menu item once to catch up. Any honest version of this setup says so up front.</p>
+
+    <h2>The three ways a daily report goes wrong</h2>
+    <ol>
+      <li><strong>Duplicates inflate the totals.</strong> The same order exported twice means totals are counted twice. Dedupe by a key (order ID), keep the first row, and log how many were removed on the Summary tab rather than deleting silently.</li>
+      <li><strong>Amounts stored as text.</strong> <code>$1,204.50</code> and <code> 899 </code> are strings until stripped; a SUM over them returns zero. Strip <code>$</code>, commas and spaces before totalling, and count truly empty amounts instead of treating them as zero.</li>
+      <li><strong>The email is skipped quietly.</strong> If the recipient address is missing, a script that just fails gives you silence. A pop-up when the recipient placeholder is still set turns "no email arrived" into "set your address".</li>
+    </ol>
+
+    <h2>The setup, in order</h2>
+    <ol>
+      <li>Open the sheet → <strong>Extensions → Apps Script</strong>.</li>
+      <li>Paste the script, save, and set the config block: raw tab name, key column, amount column, grouping columns, recipient.</li>
+      <li>Reload the sheet → the new menu → <strong>Run report now</strong> → approve authorisation once with your own account.</li>
+      <li>Check the new <code>Summary</code> tab and your inbox, then create the daily trigger from the same menu.</li>
+    </ol>
+
+    <h2>Look at the real email before you set it up</h2>
+    <p>The free download contains the actual HTML digest the shipped script sent from a real run, plus the exact setup guide and the limits page the paid buyer receives — quota, row cap and what "daily" actually means, stated up front. No sign-up.</p>
+
+    <div class="ctas">
+      <a class="cta" href="https://liujimmy4.gumroad.com/l/free-sample-sheets">
+        <div class="t">Free: real email preview + setup guide ($0)</div>
+        <div class="d">See the actual digest and read every setup step before buying anything.</div>
+        <div class="go">Download the free sample →</div>
+      </a>
+      <a class="cta" href="https://liujimmy4.gumroad.com/l/google-sheets-auto-report">
+        <div class="t">Google Sheets Auto-Report script — $19</div>
+        <div class="d">One commented Apps Script file you paste into your own Google account, authorise once, and run on a daily trigger. No add-on, no subscription.</div>
+        <div class="go">View on Gumroad →</div>
+      </a>
+    </div>
+
+    <section class="faq">
+      <h2>Frequently asked questions</h2>
+      <details><summary>Does it work with a free Google account?</summary>
+        <p>Yes. It runs entirely under your own Google account and quotas. Consumer Gmail allows roughly 100 MailApp sends a day — one daily report to one recipient is well inside that.</p></details>
+      <details><summary>Does the script change my source data?</summary>
+        <p>No. Your raw tab is only read. Only the Summary tab is cleared and rewritten on each run.</p></details>
+      <details><summary>What if my columns have different names?</summary>
+        <p>The expected columns are configurable in the script's CONFIG block — rename the tab, key column, amount column and grouping columns to match yours.</p></details>
+      <details><summary>Is there a row limit?</summary>
+        <p>Yes, 20,000 rows per run by default; the limit is a setting in CONFIG, not a hard wall.</p></details>
+      <details><summary>Do I need to install anything?</summary>
+        <p>No. Apps Script runs inside Google Sheets in your browser. You paste one file and click through authorisation once.</p></details>
+    </section>
+
+    <p class="author">Setup applies to Google Sheets with Apps Script; the preview image comes from a real run on fictional data.</p>
+  </article>
+
+  <nav class="relink" aria-label="Related tools">
+    <a href="excel-tool.html">Free: merge CSV in your browser</a>
+    <a href="csv-dedupe.html">Free: CSV dedupe</a>
+    <a href="batch-clean-csv-files.html">Guide: batch clean CSV files</a>
+  </nav>
+
+  <footer>Runs in your own Google account; your data never goes to us.</footer>
+</div>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {"@type": "Question", "name": "Does it work with a free Google account?",
+     "acceptedAnswer": {"@type": "Answer", "text": "Yes. It runs entirely under your own Google account and quotas. Consumer Gmail allows roughly 100 MailApp sends a day; one daily report to one recipient is well inside that."}},
+    {"@type": "Question", "name": "Does the script change my source data?",
+     "acceptedAnswer": {"@type": "Answer", "text": "No. Your raw tab is only read. Only the Summary tab is cleared and rewritten on each run."}},
+    {"@type": "Question", "name": "What if my columns have different names?",
+     "acceptedAnswer": {"@type": "Answer", "text": "The expected columns are configurable in the script's CONFIG block: rename the tab, key column, amount column and grouping columns to match yours."}},
+    {"@type": "Question", "name": "Is there a row limit?",
+     "acceptedAnswer": {"@type": "Answer", "text": "Yes, 20,000 rows per run by default; the limit is a setting in CONFIG, not a hard wall."}},
+    {"@type": "Question", "name": "Do I need to install anything?",
+     "acceptedAnswer": {"@type": "Answer", "text": "No. Apps Script runs inside Google Sheets in your browser. You paste one file and click through authorisation once."}}
+  ]
+}
+</script>
+</body>
+</html>
